@@ -67,6 +67,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .cat .cnt{margin-left:auto;font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
 .cat:hover{background:var(--fig)}
 .cat.zero,.cat.zero .no{color:var(--soft)}
+.cat.zero:not([aria-current]):hover,.cat.zero:not([aria-current]):hover .no{color:var(--muted)}    /* hover 면(fig) 위에서는 soft가 4.5:1 미만 */
 .cat[aria-current]{color:var(--mark-text);font-weight:800}
 .cat[aria-current] .no{color:var(--mark-text)}
 .subs{padding:4px 0 8px 40px}
