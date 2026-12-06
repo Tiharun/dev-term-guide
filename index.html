@@ -156,7 +156,21 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
 .act[aria-pressed=true] svg.i{fill:var(--mark-bg)}
 .row{display:grid;grid-template-columns:78px 1fr;gap:10px;font-size:15px;line-height:1.7;padding:9px 0;border-top:1px solid var(--rule-2)}.row>span{min-width:0;overflow-wrap:anywhere}
 .row>b{color:var(--moss);font-size:13.5px;padding-top:2px}
-.row code,.say code{font-family:var(--mono);font-size:.92em;background:var(--fig);padding:1px 5px;border-radius:4px}
+.row code,.say code,.more-body code{font-family:var(--mono);font-size:.92em;background:var(--fig);padding:1px 5px;border-radius:4px}
+.more{border:1px solid var(--rule);border-radius:10px;margin:6px 0 4px}
+.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:24px;padding:6px 10px;border-radius:10px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.5}
+.more>summary::-webkit-details-marker{display:none}
+@media (hover:hover){.more>summary:hover{background:var(--fig)}}
+.more[open]>summary{border-radius:10px 10px 0 0}
+.more>summary .i{width:16px;height:16px;transition:rotate .2s var(--ease)}
+.more[open]>summary .i{rotate:90deg}
+.more-body{border-top:1px solid var(--rule-2);padding:10px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.more-body>*+*{margin-top:8px}
+.more-body ul{padding-left:20px}
+.more-tbl{overflow-x:auto}
+.more-tbl .tbl{box-shadow:none;overflow-wrap:normal}
+.more-tbl .tbl :is(th,td){min-width:6em;vertical-align:top}
+.more-tbl .tbl th[scope=row]{background:var(--plate);color:var(--ink);border:1px solid var(--rule)}
 .say{margin-top:10px;background:var(--mark-bg);border:1px solid #f3c9b2;border-radius:10px;padding:11px 12px 11px 14px;display:flex;gap:10px;align-items:flex-start}
 .say-lab{font-size:12px;font-weight:800;color:var(--mark-text);display:block;margin-bottom:2px}
 .say p{font-size:15px;line-height:1.6;flex:1}
@@ -1744,7 +1758,7 @@ a.tag:hover{background:var(--ink);color:#fff}
 @media (max-width:420px){.stage{padding-left:8px;padding-right:8px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .leaders line,.lab,.leaders circle,.stamp,.nav{transition:none}
+  .leaders line,.lab,.leaders circle,.stamp,.nav,.more>summary .i{transition:none}
   .stage [class*="mk-"]{transition:none!important}
 }
 /* Pin·외움 목록 창(설계서 §6) */
@@ -1867,11 +1881,11 @@ const BASH = p => 'https://www.gnu.org/software/bash/manual/html_node/' + p + '.
 T('design','basic',[
  {en:'UI',ko:'유아이 · 사용자 인터페이스',d:'사용자가 보고 만지는 화면 그 자체. 버튼, 글자, 메뉴 같은 눈에 보이는 부분.',x:'UI는 "생김새", UX는 "써 보니 어떤지"예요.',p:'로그인 화면 UI를 더 깔끔하게 정리해줘',r:['UX','Layout'],l:1,o:0,v:{page:'mn'}},
  {en:'UX',ko:'유엑스 · 사용자 경험',d:'사용자가 서비스를 쓰면서 느끼는 편함과 불편함 전체.',x:'예쁘게 만드는 건 UI, 헤매지 않게 만드는 건 UX.',p:'회원가입 단계가 많아서 UX가 나빠. 단계를 줄여줘',r:['UI'],l:1,o:0,v:'u-ux'},
- {en:'Layout',ko:'레이아웃 · 배치',d:'화면 안에서 요소들이 어디에 어떻게 놓이는지의 배치.',p:'상품 목록 레이아웃을 3열 그리드로 바꿔줘',r:['Grid System','Whitespace'],l:1,o:0,v:{page:'mn'}},
+ {en:'Layout',ko:'레이아웃 · 배치',d:'화면 안에서 요소들이 어디에 어떻게 놓이는지의 배치.',x:'레이아웃은 화면 전체의 배치, 곧 무엇이 어디에 놓이는지를 말해요. 카드·컨테이너·래퍼처럼 상자 하나하나를 부르는 이름과는 달라요. "레이아웃이 깨졌다"는 배치가 무너져 요소가 겹치거나 밀려난 상태예요.',xs:'상자 이름 비교',xd:[{tbl:[['이름','감싸는 것','역할','흔한 예'],['Layout','화면 전체','무엇을 어디에 둘지 정한 배치','3열 상품 목록, 왼쪽 메뉴와 본문'],['Container','한 구역의 내용 전체','폭을 제한하고 가운데로 모음','최대 1200px 본문 틀'],['Wrapper','묶고 싶은 요소 몇 개','같이 움직이고 꾸미려고 감쌈','제목과 버튼을 감싼 `div`'],['Panel','화면 한 구역','기능이나 정보를 한곳에 모음','설정 패널, 오른쪽 속성 패널'],['Card','내용 한 묶음','사진·제목·설명을 한 덩어리로 보여 줌','상품 카드, 글 미리 보기'],['Chip','짧은 글 하나','눌러 켜고 끄는 작은 버튼','필터 칩, 검색어 칩']]}],p:'상품 목록 레이아웃을 3열 그리드로 바꿔줘',r:['Grid System','Whitespace'],l:1,o:0,v:{page:'mn'}},
  {en:'Whitespace',ko:'화이트스페이스 · 여백',d:'요소 사이의 빈 공간. 여백이 있어야 내용이 숨을 쉬고 잘 읽혀요.',j:'"여백 좀 더 주세요", "숨 쉬게 해 주세요"',p:'카드 사이 여백을 넓혀서 덜 답답하게 해줘',r:['Margin','Padding'],l:1,o:0,v:'gap'},
  {en:'Alignment',ko:'얼라인먼트 · 정렬',d:'요소들의 왼쪽·가운데·오른쪽 선을 맞추는 것.',j:'"줄 좀 맞춰 주세요"',p:'버튼과 제목의 왼쪽 정렬을 맞춰줘',r:['Layout'],l:1,o:0,v:'align'},
  {en:'Visual Hierarchy',ko:'시각적 위계 · 중요도 순서',d:'크기·굵기·색으로 무엇을 먼저 봐야 하는지 순서를 만드는 것.',p:'제목이 본문보다 눈에 안 띄어. 시각적 위계를 정리해줘',r:['Font Size','Font Weight'],l:2,o:0,v:'fontsize'},
- {en:'Card',ko:'카드',d:'이미지·제목·설명을 한 덩어리로 묶은 네모난 상자. 상품, 글 목록에 자주 써요.',x:'"박스"는 그냥 네모, "카드"는 내용 한 묶음을 담은 네모.',p:'상품 카드에 마우스를 올리면 살짝 떠오르게 해줘',r:['Hover Effect','Box Shadow'],l:1,o:0,v:'card'},
+ {en:'Card',ko:'카드',d:'이미지·제목·설명을 한 덩어리로 묶은 네모난 상자. 상품, 글 목록에 자주 써요.',x:'카드는 사진·제목·설명처럼 내용 한 묶음을 담은 상자이고, 보통 누르면 자세한 화면으로 넘어가요. 내용 없이 모양만 있는 네모 칸은 "박스"라고 불러요. 화면 한 구역을 차지하는 더 큰 묶음은 패널(Panel)이에요.',xs:'카드 종류 3가지',xd:['Material 3는 카드를 세 가지로 나눠요.',{li:['elevated: 그림자로 바탕에서 살짝 띄운 카드','filled: 바탕과 다른 면 색으로 채운 카드','outlined: 얇은 테두리로 구분한 카드']},{tbl:[['이름','감싸는 것','역할','흔한 예'],['Card','내용 한 묶음','눌러서 자세한 곳으로 감','상품 카드, 글 미리 보기'],['Panel','화면 한 구역','기능이나 정보를 한곳에 모음','설정 패널, 속성 패널'],['Box','무엇이든','모양만 있는 네모 칸','색 칸, 빈 자리 표시']]}],p:'상품 카드에 마우스를 올리면 살짝 떠오르게 해줘',r:['Hover Effect','Box Shadow'],l:1,o:0,v:'card'},
  {en:'Icon',ko:'아이콘',d:'뜻을 작은 그림으로 나타낸 기호. 돋보기=검색, 집=홈.',p:'메뉴 글자 옆에 같은 굵기의 아이콘을 붙여줘',r:[],l:1,o:0,v:'icon'},
  {en:'Consistency',ko:'컨시스턴시 · 일관성',d:'같은 역할을 하는 것은 어느 화면에서든 같은 모양, 같은 말, 같은 자리에 두는 거예요.',x:'모두 똑같이 만들라는 게 아니라, 같은 역할끼리 맞추라는 뜻이에요.',p:'화면마다 저장 버튼 모양이 달라. Consistency(일관성) 있게 하나로 맞춰줘',r:['Design System','Component'],l:1,o:0,v:'u-consistency'},
  {en:'Focal Point',ko:'포컬 포인트 · 시선이 먼저 가는 곳',d:'화면을 봤을 때 눈이 가장 먼저 가는 한 곳. 보통 제일 크거나 진하거나 색이 튀는 요소예요.',x:'시각적 위계는 "보는 순서" 전체, 포컬 포인트는 그중 첫 번째 자리예요.',p:'할인 배너에서 가격이 묻혀. 가격이 Focal Point(시선이 먼저 가는 곳)가 되게 크게 키워줘',r:['Visual Hierarchy','Visual Weight'],l:1,o:0,v:'u-focal-point'},
@@ -1883,7 +1897,7 @@ T('design','basic',[
 ]);
 T('design','core',[
  {en:'Wireframe',ko:'와이어프레임 · 뼈대 그림',d:'색과 그림 없이 상자와 선으로만 화면 배치를 그린 설계도.',j:'"와이어 먼저 잡아 볼게요"',p:'메인 페이지 와이어프레임부터 상자로만 잡아줘',r:['Mockup','Prototype'],l:1,o:0,v:{page:''}},
- {en:'Mockup',ko:'목업 · 완성 모습 그림',d:'실제와 똑같은 색·글꼴·이미지로 그린, 움직이지 않는 완성 화면.',x:'와이어프레임 → 목업 → 프로토타입 순으로 점점 진짜에 가까워져요.',p:'이 와이어프레임을 실제 색을 입힌 목업으로 만들어줘',r:['Wireframe','Prototype'],l:1,o:0,v:'card'},
+ {en:'Mockup',ko:'목업 · 완성 모습 그림',d:'실제와 똑같은 색·글꼴·이미지로 그린, 움직이지 않는 완성 화면.',x:'와이어프레임, 목업, 프로토타입 순으로 점점 진짜에 가까워져요.',p:'이 와이어프레임을 실제 색을 입힌 목업으로 만들어줘',r:['Wireframe','Prototype'],l:1,o:0,v:'card'},
  {en:'Prototype',ko:'프로토타입 · 눌러 보는 시안',d:'클릭하면 화면이 넘어가도록 만든 시험용 모형.',p:'버튼을 누르면 다음 화면으로 넘어가는 프로토타입을 만들어줘',r:['Mockup'],l:1,o:0,v:'pagetrans'},
  {en:'Component',ko:'컴포넌트 · 재사용 부품',d:'버튼·카드처럼 여러 곳에서 똑같이 다시 쓰는 화면 부품.',p:'이 버튼을 컴포넌트로 만들어서 모든 페이지에 같이 써줘',r:['Design System','Main Component'],l:1,o:1,v:'u-component'},
  {en:'Button States',ko:'버튼 상태 · 기본·호버·포커스·비활성',d:'버튼이 상황마다 바뀌는 모습. 기본, 마우스 올림(hover), 선택됨(focus), 누를 수 없음(disabled).',p:'버튼에 hover, focus, disabled 상태 스타일을 각각 만들어줘',r:['Hover Effect','Focus'],l:2,o:1,u:MDN('Web/CSS/:hover'),v:'button'},
@@ -1917,11 +1931,11 @@ T('design','adv',[
  {en:'Design System',ko:'디자인 시스템',d:'색·글꼴·간격·부품 규칙을 한곳에 정리해, 누가 만들어도 같은 모습이 나오게 하는 기준집.',p:'지금 쓰는 버튼·색·글꼴을 디자인 시스템 문서로 정리해줘',r:['Design Token','Component'],l:2,o:0,v:'u-design-system'},
  {en:'Design Token',ko:'디자인 토큰 · 디자인 값 이름',d:'"메인 파랑=#2563eb"처럼 디자인 값에 이름을 붙여 한곳에서 관리하는 것.',p:'색을 직접 쓰지 말고 디자인 토큰 변수로 바꿔줘',r:['Design System','CSS Variable'],l:3,o:0,v:{code:'--color-primary: #1d2b4f;\n--space-md: 16px;\n--radius-card: 12px;'}},
  {en:'Grid System',ko:'그리드 시스템 · 칸 나누기 규칙',d:'화면을 보통 12칸으로 나누고 그 칸에 맞춰 요소를 놓는 배치 규칙.',p:'12칼럼 그리드 시스템에 맞춰 배치를 다시 잡아줘',r:['CSS Grid','8pt Grid'],l:2,o:0,v:'grid'},
- {en:'Atomic Design',ko:'아토믹 디자인',d:'화면을 원자(버튼) → 분자(검색창) → 유기체(헤더) → 페이지 순으로 쌓아 만드는 방법.',p:'컴포넌트를 아토믹 디자인 단계로 나눠 폴더를 정리해줘',r:['Component'],l:3,o:0,v:'u-atomic-design'},
+ {en:'Atomic Design',ko:'아토믹 디자인',d:'화면을 원자(버튼), 분자(검색창), 유기체(헤더), 템플릿, 페이지 순으로 쌓아 만드는 방법.',p:'컴포넌트를 아토믹 디자인 단계로 나눠 폴더를 정리해줘',r:['Component'],l:3,o:0,v:'u-atomic-design'},
  {en:'Affordance',ko:'어포던스 · 쓰는 법이 보이는 모양',d:'보기만 해도 "누를 수 있겠다"를 알게 하는 생김새.',p:'이 글자가 버튼인 줄 모르겠어. 버튼처럼 보이게 어포던스를 살려줘',r:['Button States'],l:2,o:0,v:'button'},
  {en:'Gestalt Principles',ko:'게슈탈트 원리 · 묶어 보이는 법칙',d:'가까이 있거나 비슷하면 한 묶음으로 보이는 등, 사람이 모양을 묶어 보는 법칙.',p:'관련된 입력칸끼리 가깝게 붙여서 한 묶음으로 보이게 해줘',r:['Whitespace'],l:3,o:0,v:'gap'},
  {en:"Fitts's Law",ko:'피츠의 법칙',d:'누를 대상이 크고 가까울수록 빨리, 정확하게 누를 수 있다는 법칙이에요.',x:'자주 누르는 버튼은 크게, 손이나 마우스가 있는 곳 가까이 둬요. 반대로 삭제처럼 실수하면 안 되는 버튼은 조금 떨어뜨려요.',p:"Fitts's Law(피츠의 법칙)에 맞게 모바일 결제 버튼을 화면 아래쪽에 크게 놓아줘. 높이는 48px 이상으로 해줘",r:['Touch Target',"Hick's Law",'CTA Button'],l:3,o:0,v:'u-fitts-s-law'},
- {en:'Touch Target',ko:'터치 영역',d:'손가락으로 누를 수 있는 범위. 보통 가로세로 44~48px 이상을 권장해요.',p:'모바일 아이콘 버튼의 터치 영역을 48px로 키워줘',r:[],l:2,o:0,v:'icon'},
+ {en:'Touch Target',ko:'터치 영역',d:'손가락으로 누를 수 있는 범위. 보통 가로세로 44~48px 이상을 권장해요.',x:'누르는 범위는 보이는 아이콘보다 넓게, 안쪽 여백으로 잡을 수 있어요. 웹 접근성 기준 WCAG 2.2 AA의 최소는 24×24 CSS px(또는 옆 대상과 24px 간격)이고, 권장은 44×44 이상이에요. 아이콘이 작아도 누르는 범위만 넓히면 돼요.',xs:'기준별 크기',xd:[{tbl:[['기준','크기','성격'],['WCAG 2.5.8','24×24 CSS px','AA 최소. 작아도 옆 대상과 24px 간격이 있거나 문장 속 링크면 예외'],['WCAG 2.5.5','44×44 CSS px','AAA, 더 엄격한 기준'],['Apple','44×44 pt','iPhone·iPad 앱 권장'],['Android','48×48 dp','앱 권장, 대상 사이 8dp 이상']]}],sy:['Target Size'],p:'모바일 아이콘 버튼의 터치 영역을 48px로 키워줘',r:["Fitts's Law"],l:2,o:1,u:'https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum',v:'icon'},
  {en:'Dark Pattern',ko:'다크 패턴 · 속이는 디자인',d:'해지 버튼을 숨기는 것처럼 사용자를 헷갈리게 해서 원치 않는 행동을 하게 만드는 디자인.',p:'구독 해지 버튼을 숨기지 말고 잘 보이게 해줘',r:['UX'],l:2,o:0,v:'contrast'},
  {en:'Progressive Disclosure',ko:'점진적 공개 · 필요할 때 더 보여 주기',d:'처음에는 꼭 필요한 것만 보여 주고, 덜 쓰는 기능은 "더 보기"나 다음 단계에 숨겨 두는 방법이에요.',x:'숨긴 기능이 있다는 표시(더 보기, 고급 설정)를 꼭 남겨요. 표시가 없으면 사람들은 그런 기능이 없다고 생각해요.',p:'인쇄 설정 화면이 복잡해. 자주 쓰는 매수·양면만 보이고 나머지는 Progressive Disclosure(점진적 공개)로 "고급 설정" 안에 접어 둬줘',r:['Accordion','Collapse / Expand','Cognitive Load'],l:2,o:0,v:'u-progressive-disclosure'},
  {en:'Cognitive Load',ko:'인지 부하 · 머리 쓰는 양',d:'화면을 쓰면서 기억하고, 계산하고, 판단해야 하는 머리의 부담이에요. 클수록 쉽게 지치고 실수해요.',x:'사람이 할 계산과 기억을 화면이 대신하면 줄어요. 합계는 미리 계산해 보여 주고, 앞 화면 정보는 다시 보여 줘요.',p:'결제 화면에서 Cognitive Load(인지 부하)를 줄여줘. 배송비 규칙을 글로 늘어놓지 말고 최종 결제 금액을 계산해서 보여줘',r:['Progressive Disclosure','Grouping','Density'],l:2,o:0,v:'u-cognitive-load'},
@@ -1949,7 +1963,7 @@ T('design','app',[
  {en:'Scrollbar',ko:'스크롤바 · 스크롤 막대',d:'내용이 영역보다 길 때 옆에 생기는 막대예요. 손잡이 위치는 지금 보는 곳을, 손잡이 길이는 한 번에 보이는 양을 알려 줘요.',x:'맥에서 트랙패드를 쓰면 스크롤할 때만 잠깐 보였다 사라지는 게 기본이에요. 마우스로 쓰는 곳에서는 손잡이를 잡아 끌 수 있어야 해요.',p:'목록 영역에만 Scrollbar(스크롤바)가 생기게 하고, 막대를 얇고 연한 색으로 바꿔줘',r:['Overflow','Momentum Scroll'],l:1,o:0,v:'u-scrollbar'},
  {en:'Split Pane',ko:'스플릿 페인 · 나눈 창',d:'한 창을 둘 이상으로 나누고, 가운데 경계선을 끌어 크기를 조절하게 만든 구조예요.',x:'파일 목록과 편집기, 메일 목록과 본문처럼 두 가지를 함께 볼 때 써요. 경계선은 키보드 화살표로도 움직일 수 있어야 해요.',p:'왼쪽 파일 목록과 오른쪽 편집기를 Split Pane(나눈 창)으로 만들고, 가운데 경계선을 끌거나 화살표 키로 너비를 바꾸게 해줘',r:['Side Panel','Master-Detail','Split Screen'],l:2,o:0,v:'u-split-pane'},
  {en:'Shortcut Key',ko:'단축키 · 키보드 단축키',d:'메뉴를 찾아 누르는 대신 키 몇 개를 함께 눌러 바로 실행하는 방법이에요. Ctrl+C(복사)처럼요.',x:'메뉴 옆에 단축키를 적어 두면 쓰다가 저절로 외워요. 맥에서는 Ctrl 대신 ⌘(Command) 키를 써요. ⌘C가 복사예요.',p:'저장 기능에 Shortcut Key(단축키) Ctrl+S를 달고, 메뉴의 "저장" 옆에 단축키를 적어줘',r:['Menu Bar','Context Menu','Tooltip'],l:1,o:0,j:'"단축키", "핫키"',v:'u-shortcut-key'},
- {en:'Window Controls',ko:'창 조절 버튼 · 최소화·최대화·닫기',d:'프로그램 창 맨 위 구석에 있는 최소화·최대화·닫기 버튼 세 개예요.',x:'윈도우는 오른쪽 위에 —·☐·✕, 맥은 왼쪽 위에 빨강(닫기)·노랑(최소화)·초록(확대) 동그라미로 있어요. 제목 줄을 직접 그리는 앱도 이 자리와 순서는 지켜요.',p:'제목 줄을 직접 만든 데스크톱 앱이야. 윈도우에서는 오른쪽 위에 Window Controls(최소화·최대화·닫기)를 기본 순서대로 넣어줘',r:['Title Bar','Menu Bar'],l:1,o:0,j:'맥 버튼은 "트래픽 라이트"',v:'u-window-controls'},
+ {en:'Window Controls',ko:'창 조절 버튼 · 최소화·최대화·닫기',d:'프로그램 창 맨 위 구석에 있는 최소화·최대화·닫기 버튼 세 개예요.',x:'윈도우는 오른쪽 위에 빼기·네모·엑스 모양 버튼으로, 맥은 왼쪽 위에 빨강(닫기)·노랑(최소화)·초록(확대) 동그라미로 있어요. 제목 줄을 직접 그리는 앱도 이 자리와 순서는 지켜요.',p:'제목 줄을 직접 만든 데스크톱 앱이야. 윈도우에서는 오른쪽 위에 Window Controls(최소화·최대화·닫기)를 기본 순서대로 넣어줘',r:['Title Bar','Menu Bar'],l:1,o:0,j:'맥 버튼은 "트래픽 라이트"',v:'u-window-controls'},
  {en:'Tray Icon',ko:'트레이 아이콘 · 알림 영역 아이콘',d:'윈도우 작업 표시줄 오른쪽 구석(알림 영역)에 뜨는 작은 프로그램 아이콘이에요. 창을 닫아도 뒤에서 도는 프로그램이 여기 남아요.',x:'누르면 열기·종료 같은 짧은 메뉴가 떠요. 맥에서는 화면 맨 위 메뉴 막대 오른쪽에 비슷한 아이콘이 놓여요.',p:'창을 닫아도 앱이 꺼지지 않게 Tray Icon(트레이 아이콘)으로 남기고, 아이콘을 우클릭하면 "열기 / 종료" 메뉴를 띄워줘',r:['Context Menu','Status Bar','Notification Dot'],l:2,o:0,j:'"트레이", "시스템 트레이"',v:'u-tray-icon'},
  {en:'Settings Screen',ko:'설정 화면 · 환경설정',d:'알림·화면·계정처럼 앱을 내 입맛대로 바꾸는 항목을 모아 둔 화면이에요.',x:'비슷한 것끼리 묶어 제목을 달고, 켜고 끄는 건 바로 적용되는 토글로 만들어요. 로그아웃처럼 되돌리기 어려운 건 맨 아래에 따로 둬요.',p:'Settings Screen(설정 화면)을 알림·화면·계정 묶음으로 나누고, 알림 켜기는 Toggle Switch(토글 스위치)로 바로 적용되게 해줘',r:['Toggle Switch','Grouping','Destructive Action'],l:1,o:0,j:'"설정", "환경설정"',v:'u-settings-screen'},
  {en:'Inspector Panel',ko:'인스펙터 · 속성 패널',d:'고른 물체의 크기·색·글꼴 같은 속성을 보여 주고 바로 고치게 하는 옆 패널이에요. 피그마 오른쪽 패널이 대표적이에요.',x:'무엇을 골랐느냐에 따라 내용이 바뀌어요. 글자를 고르면 글꼴, 도형을 고르면 크기와 채우기 색이 나와요.',p:'캔버스에서 도형을 고르면 오른쪽 Inspector Panel(속성 패널)에 너비·높이·색이 나오고, 숫자를 고치면 바로 반영되게 해줘',r:['Side Panel','Inline Edit','Master-Detail'],l:2,o:0,j:'"속성창", "인스펙터"',v:'u-inspector-panel'},
@@ -1992,7 +2006,7 @@ T('design','feedback',[
  {en:'Tooltip',ko:'툴팁 · 말풍선 설명',d:'마우스를 올리면 그 옆에 뜨는 짧은 설명.',p:'아이콘에 마우스를 올리면 기능 이름 툴팁이 뜨게 해줘',r:[],l:1,o:0,v:'tooltip'},
  {en:'Skeleton UI',ko:'스켈레톤 · 로딩 틀',d:'내용이 오기 전 그 자리에 회색 틀을 먼저 보여 주는 로딩 화면.',p:'목록을 불러오는 동안 스켈레톤 UI를 보여줘',r:['Loading Spinner','Layout Shift'],l:2,o:0,v:'u-skeleton-ui'},
  {en:'Empty State',ko:'빈 화면 · 엠티 스테이트',d:'보여 줄 내용이 없을 때의 화면. 다음에 할 일을 알려 주는 게 좋아요.',p:'검색 결과가 없을 때 빈 화면 안내와 다시 찾기 버튼을 보여줘',r:['Skeleton UI'],l:2,o:0,v:'emptystate'},
- {en:'Badge',ko:'배지',d:'알림 개수나 NEW 같은 상태를 작게 붙이는 표시.',p:'장바구니 아이콘에 담은 개수 배지를 붙여줘',r:['Chip'],l:1,o:0,v:'badge'},
+ {en:'Badge',ko:'배지',d:'알림 개수나 NEW 같은 상태를 작게 붙이는 표시.',x:'배지는 개수나 상태를 알려 주기만 하고, 눌러서 무언가를 바꾸는 버튼이 아니에요. 눌러 켜고 끄는 것은 칩(Chip)이에요. 보통 아이콘 귀퉁이나 글 옆에 작게 붙어요.',xs:'배지 종류 4가지',xd:[{li:['점(Notification Dot): 새 소식이 있다는 것만 알리는 작은 점','숫자: 안 읽은 알림 3개처럼 개수를 보여 줌','상태(Status Indicator): 온라인, 자리 비움 같은 지금 상태','기능(Feature Badge): NEW, BETA처럼 새 기능을 알림']}],p:'장바구니 아이콘에 담은 개수 배지를 붙여줘',r:['Chip'],l:1,o:0,v:'badge'},
  {en:'Loading Spinner',ko:'로딩 스피너 · 빙글빙글',d:'기다리는 중임을 알리는 빙글빙글 도는 표시.',x:'모양을 미리 보여 주면 스켈레톤, 그냥 돌면 스피너.',p:'버튼을 누르고 기다리는 동안 버튼 안에 스피너를 보여줘',r:['Skeleton UI','Progress Bar'],l:1,o:0,v:'spinner'},
  {en:'Progress Bar',ko:'진행 막대',d:'작업이 얼마나 끝났는지 막대 길이로 보여 주는 표시.',p:'파일 업로드 진행 상황을 progress bar로 보여줘',r:['Loading Spinner'],l:1,o:1,u:MDN('Web/HTML/Element/progress'),v:'progress'},
  {en:'Loading State',ko:'로딩 상태',d:'요청 결과를 기다리는 동안의 화면 상태.',p:'요청 중에는 버튼을 막고 로딩 상태를 보여줘',r:['Loading Spinner','Skeleton UI'],l:1,o:0,v:'spinner'},
@@ -2380,7 +2394,7 @@ T('terminal','core',[
  {en:'PowerShell',ko:'파워셸 · Windows 셸',d:'Windows에 들어 있는 셸이에요. 명령 이름이 `Get-Location`처럼 동사-명사 모양이에요.',x:'`ls`·`cd` 같은 bash 명령도 별칭으로 일부 받아 줘요. 하지만 옵션까지 같지는 않아요.',p:'이 bash 명령을 PowerShell 명령으로 바꿔줘',r:['Bash','Shell'],l:1,o:0,v:'u-powershell'},
  {en:'Command Prompt',ko:'명령 프롬프트 · cmd',d:'Windows의 오래된 명령 창이에요. 프로그램 이름은 `cmd.exe`예요.',x:'`cd`만 치면 bash는 홈 디렉터리로 가지만, cmd는 지금 위치를 보여 줘요.',p:'이 설명을 명령 프롬프트(cmd) 말고 PowerShell 기준으로 바꿔줘',r:['PowerShell','Terminal'],l:1,o:0,v:'u-command-prompt'},
  {en:'Tab Completion',ko:'탭 완성 · 이름 자동 채우기',d:'이름 앞 몇 글자만 치고 Tab을 누르면 셸이 나머지를 채워 줘요.',x:'후보가 여럿이면 바로 채우지 못해요. Tab을 한 번 더 누르면 후보 목록이 나오는 경우가 많아요.',p:'긴 폴더 이름은 탭 완성으로 치라고 안내 문서에 적어줘',r:['Command History','Shell'],l:1,o:1,u:BASH('Commands-For-Completion'),v:'u-tab-completion'},
- {en:'Command History',ko:'명령 기록 · 히스토리',d:'예전에 친 명령이 기록으로 남아요. ↑를 누를 때마다 하나씩 다시 불러와요.',x:'불러온 명령은 Enter를 누르기 전까지 고쳐서 쓸 수 있어요.',p:'명령 기록에서 지난번 배포 명령을 찾는 방법을 알려줘',r:['Tab Completion','Shell'],l:1,o:0,v:'u-command-history'},
+ {en:'Command History',ko:'명령 기록 · 히스토리',d:'예전에 친 명령이 기록으로 남아요. 위쪽 화살표 키를 누를 때마다 하나씩 다시 불러와요.',x:'불러온 명령은 Enter를 누르기 전까지 고쳐서 쓸 수 있어요.',p:'명령 기록에서 지난번 배포 명령을 찾는 방법을 알려줘',r:['Tab Completion','Shell'],l:1,o:0,v:'u-command-history'},
  {en:'Interrupt',ko:'중단 · Ctrl+C',d:'Ctrl+C를 누르면 돌고 있는 명령에 멈추라는 신호(SIGINT)가 가요.',x:'대부분은 바로 멈추지만, 프로그램이 이 신호를 받고도 무시하면 안 멈출 수 있어요.',p:'Ctrl+C로 중단해도 안 꺼지는 프로세스를 끄는 방법을 알려줘',r:['Command','Exit Code'],l:1,o:1,u:'https://sourceware.org/glibc/manual/latest/html_node/Termination-Signals.html',v:'u-interrupt'},
  {en:'PATH Variable',ko:'PATH 변수 · 명령 찾는 폴더 목록',d:'셸이 명령 프로그램을 찾아볼 폴더 목록이에요.',x:'"command not found"가 뜨면 그 프로그램 폴더가 PATH에 없는 경우가 많아요.',p:'이 프로그램 폴더를 PATH 변수에 추가하는 방법을 알려줘',r:['Environment Variable','Command'],l:2,o:1,u:BASH('Bourne-Shell-Variables'),ps:'`$env:Path`로 봐요. 폴더 사이는 `;`로 나눠요.',v:'u-path-variable'},
  {en:'Exit Code',ko:'종료 코드 · 성공·실패 번호',d:'명령이 끝나며 남기는 숫자예요. 0이면 성공, 0이 아니면 실패예요.',x:'바로 앞 명령의 종료 코드는 `$?`에 들어 있어요. 오류 글이 없어도 이 숫자로 실패를 알 수 있어요.',p:'이 스크립트가 실패하면 0이 아닌 종료 코드로 끝나게 해줘',r:['Standard Error','Command'],l:2,o:1,u:BASH('Exit-Status'),ps:'`$?`는 성공 여부를 True·False로 보여 줘요. 프로그램의 종료 코드는 `$LASTEXITCODE`에 들어 있어요.',v:'u-exit-code'},
@@ -2514,7 +2528,7 @@ T('web','parts',[
  {en:'Sidebar',ko:'사이드바 · 옆 영역',d:'본문 옆에 붙은 좁은 영역. 목차·광고·필터 등을 둬요.',x:'사이드바는 본문 옆에 늘 붙어 있는 영역이고, 사이드 패널은 버튼을 누르면 옆에서 열렸다 닫히는 창이에요. 좁은 휴대폰 화면에서는 사이드바를 아래로 내리거나 숨기기도 해요.',p:'블로그 오른쪽 사이드바에 인기 글 목록을 넣어줘',r:['Side Panel'],l:1,o:0,v:{page:'sd'}},
  {en:'CTA Button',ko:'씨티에이 버튼 · 행동 유도 버튼',d:'"지금 신청", "구매하기"처럼 사용자가 해 주기를 바라는 행동 버튼. Call To Action.',x:'CTA 버튼은 페이지가 가장 바라는 행동 하나를 맡은 버튼이고, 다른 버튼은 그 밖의 보조 동작을 맡아요. 그래서 한 화면에서 CTA는 보통 하나만 눈에 띄게 둬요.',p:'CTA 버튼을 하나만 크게, 눈에 띄는 색으로 해줘',r:['Hero Section','Primary Color'],l:1,o:0,v:'pulse'},
  {en:'Above the Fold',ko:'첫 화면 · 스크롤 전 영역',d:'스크롤하지 않고 처음 보이는 화면 범위.',x:'Above the Fold는 스크롤 전에 보이는 범위이고, 히어로 섹션은 그 범위에 흔히 놓는 영역의 이름이에요. 기기마다 화면 높이가 달라서 이 범위도 달라져요.',p:'가입 버튼이 스크롤 없이 첫 화면(above the fold)에 보이게 해줘',r:['Hero Section','Viewport'],l:2,o:0,v:'viewport'},
- {en:'Chip',ko:'칩 · 필터 태그',d:'선택한 조건이나 분류를 보여 주는 작고 둥근 버튼.',x:'칩은 고른 조건이나 분류를 눌러 켜고 끄는 작은 버튼이고, 배지는 개수나 상태를 알려 주기만 하는 표시예요. 칩은 ✕를 눌러 지울 수 있게 만들기도 해요.',p:'카테고리 필터를 칩 형태로 가로로 늘어놔줘',r:['Badge','Tab'],l:1,o:0,v:'chip'},
+ {en:'Chip',ko:'칩 · 필터 태그',d:'선택한 조건이나 분류를 보여 주는 작고 둥근 버튼.',x:'칩은 고른 조건이나 분류를 눌러 켜고 끄는 작은 버튼이고, 배지는 개수나 상태를 알려 주기만 하는 표시예요. 칩 끝에 엑스 모양 지우기 버튼을 달아 눌러서 없앨 수 있게 만들기도 해요.',xs:'칩 종류 4가지',xd:[{li:['assist(도움): 일정 추가처럼 지금 하는 일을 돕는 바로가기예요. 입력에 반응해 잠깐 나타나기도 해요.','filter(필터): 목록을 좁히는 조건이에요. 켜면 앞에 체크 표시가 붙고 색이 바뀌어요.','input(입력): 받는 사람 이름처럼 사용자가 넣은 정보 조각이에요. 지우기 아이콘으로 뺄 수 있어요.','suggestion(제안): 최근 활동이나 입력을 보고 내놓는 추천이에요. 채팅의 답장 후보가 흔한 예예요.']},'Material 2의 choice·action 칩은 옛 이름이에요. 새 Material 3 Expressive에서는 assist·suggestion 칩이 버튼으로 합쳐졌어요.'],p:'카테고리 필터를 칩 형태로 가로로 늘어놔줘',r:['Badge','Tab'],l:1,o:0,v:'chip'},
  {en:'Divider',ko:'디바이더 · 구분선',d:'영역을 나누는 가는 선.',x:'구분선은 선을 그어 영역을 나누고, 여백은 빈 공간으로 나눠요. 여백만으로 충분하면 선을 줄이는 편이 깔끔해요.',p:'목록 항목 사이에 1px 구분선을 넣어줘',r:['Whitespace'],l:1,o:1,u:MDN('Web/HTML/Element/hr'),v:'divider'},
  {en:'Feature Section',ko:'기능 소개 섹션',d:'제품이 해 주는 일을 카드 몇 개로 나란히 보여 주는 영역이에요.',x:'기능 소개 섹션은 기능을 알리는 페이지 영역이고, 기획에서 말하는 Feature는 만들 기능 그 자체예요.',p:'히어로 아래에 기능 소개 섹션을 카드 3개로 넣어줘',r:['Hero Section'],l:1,o:0,v:'u-feature-section'},
  {en:'Logo',ko:'로고',d:'머리글 왼쪽에 놓는 사이트의 이름표 그림이나 글자예요.',x:'로고는 보통 누르면 홈페이지로 가요. 로고에 쓸 색을 고르는 일은 디자인의 브랜드 색 이야기예요.',p:'헤더 왼쪽 로고를 누르면 홈으로 가게 해줘',r:['Header'],l:1,o:0,v:'u-logo'},
@@ -2555,7 +2569,7 @@ T('web','traffic',[
  {en:'Page View',ko:'페이지 뷰 · 조회수',d:'페이지가 한 번 열릴 때마다 1씩 세는 수예요.',x:'같은 사람이 한 페이지를 세 번 열면 페이지 뷰는 3이고 순방문자는 1이에요. 새로고침해서 다시 열어도 한 번 더 세요.',p:'페이지마다 페이지 뷰를 세서 많이 본 순서로 보여줘',r:['Analytics'],l:2,o:0,v:'u-page-view'},
  {en:'Unique Visitor',ko:'순방문자 · 고유 방문자',d:'정해진 기간에 들어온 사람을 한 사람에 한 번만 센 수예요.',x:'페이지 뷰는 열린 횟수를, 순방문자는 사람 수를 세요. 로그인으로 묶지 않으면 보통 기기와 브라우저로 사람을 구분해서, 휴대폰과 컴퓨터로 들어온 한 사람을 두 명으로 셀 수 있어요.',p:'이번 주 순방문자 수와 페이지 뷰를 나란히 보여줘',r:['Page View'],l:2,o:1,u:'https://support.google.com/analytics/answer/12253918',v:'u-unique-visitor'},
  {en:'Referrer',ko:'리퍼러 · 유입 경로',d:'방문자가 바로 앞에 보던 페이지 주소예요. 어디서 왔는지 알 수 있어요.',x:'리퍼러는 브라우저가 알려 주는 앞 페이지이고, UTM은 링크에 직접 붙여 둔 꼬리표예요. 다른 사이트에서 오면 보통 도메인까지만 보내고, 주소를 직접 쳤거나 앱에서 열면 비어 있을 수 있어요. HTTP 머리 이름은 철자가 틀린 Referer로 굳었어요.',p:'방문자가 어느 사이트에서 왔는지 리퍼러별로 묶어 보여줘',r:['UTM Parameter'],l:2,o:1,u:MDN('Web/HTTP/Reference/Headers/Referer'),v:'u-referrer'},
- {en:'Bounce Rate',ko:'이탈률',d:'들어와서 별다른 행동 없이 끝난 방문의 비율이에요.',x:'세션은 한 번 들어와서 나갈 때까지의 방문 한 묶음이에요. GA4에서 이탈률은 참여하지 않은 세션의 비율이에요. 기본 10초(설정으로 바꿀 수 있어요) 넘게 머물거나, 두 페이지 이상 보거나, 주요 이벤트가 있으면 참여한 세션이에요. 전환율은 목표 행동까지 간 방문의 비율이에요. 디자인의 Bounce(튀는 움직임)와는 다른 말이에요.',p:'이탈률이 높은 페이지를 찾아 첫 화면을 고쳐줘',r:['Above the Fold','Conversion Rate'],l:2,o:1,u:'https://support.google.com/analytics/answer/12195621',v:'u-bounce-rate'},
+ {en:'Bounce Rate',ko:'이탈률',d:'들어와서 별다른 행동 없이 끝난 방문의 비율이에요.',x:'GA4에서 이탈률은 참여하지 않은 세션의 비율이에요. 기본 10초(설정으로 바꿀 수 있어요) 넘게 머물거나, 두 페이지 이상 보거나, 주요 이벤트가 있으면 참여한 세션이에요. 디자인의 Bounce(튀는 움직임)와는 다른 말이에요.',xs:'세션과 전환율',xd:['세션은 한 번 들어와서 나갈 때까지의 방문 한 묶음이에요.','전환율은 목표 행동까지 간 방문의 비율이에요. 이탈률과 함께 보면 첫 화면이 문제인지, 그 뒤 단계가 문제인지 가려낼 수 있어요.'],p:'이탈률이 높은 페이지를 찾아 첫 화면을 고쳐줘',r:['Above the Fold','Conversion Rate'],l:2,o:1,u:'https://support.google.com/analytics/answer/12195621',v:'u-bounce-rate'},
  {en:'Time on Page',ko:'페이지 체류 시간',d:'방문자가 한 페이지를 보고 있던 시간이에요.',x:'GA4는 페이지가 화면 앞에 떠 있던 시간만 재요(참여 시간). 탭을 뒤에 둔 시간은 빠져요. 서버가 로그인을 기억하는 Session과는 다른 말이에요.',p:'페이지마다 평균 체류 시간을 보여줘',r:['Analytics'],l:2,o:1,u:'https://support.google.com/analytics/answer/11109416',v:'u-time-on-page'},
  {en:'Funnel',ko:'퍼널 · 깔때기',d:'방문에서 결제까지 단계마다 몇 명이 남는지 차례로 본 것이에요.',x:'퍼널은 어느 단계에서 많이 빠지는지 찾게 해 줘요. 전환율은 마지막 단계까지 간 비율 하나만 보여 줘요.',p:'방문, 상품 보기, 장바구니, 결제 단계로 퍼널을 만들어줘',r:['Analytics','Conversion Rate'],l:2,o:0,v:'u-funnel'},
  {en:'Heatmap',ko:'히트맵',d:'페이지에서 많이 누른 곳을 점이나 색으로 겹쳐 보여 주는 그림이에요.',x:'히트맵은 한 페이지 안에서 어디를 눌렀는지, 퍼널은 페이지와 페이지 사이 어디서 빠졌는지 보여 줘요. 히트맵은 따로 도구를 달아야 볼 수 있어요.',p:'첫 화면 히트맵을 보고 아무도 안 누르는 버튼을 찾아줘',r:['Analytics'],l:2,o:0,v:'u-heatmap'},
@@ -2631,13 +2645,13 @@ T('front','adv',[
  {en:'Next.js',ko:'넥스트JS',d:'React 화면을 서버에서 미리 그려 보내고, 파일 위치로 주소를 정하게 해 주는 프레임워크예요.',x:'넥스트JS는 app 폴더 안 파일 위치가 곧 주소가 되고, 화면을 서버에서 미리 그려 보내는 SSR도 쉽게 해요. 페이지는 기본으로 서버에서 그리고, 누르면 바뀌는 부분처럼 브라우저에서 돌아야 하는 컴포넌트에만 맨 위에 use client를 적어요.',p:'이 React 앱을 Next.js App Router 구조로 옮겨줘',r:['React','SSR'],l:3,o:1,u:'https://nextjs.org/docs/app',v:'u-front-next-js'},
 ]);
 T('front','layout',[
- {en:'Container',ko:'컨테이너 · 감싸는 틀',d:'내용을 일정 너비로 가운데 모아 주는 바깥 상자.',x:'래퍼(Wrapper)는 너비와 상관없이 무언가를 묶으려고 감싼 상자를 두루 말해요. 컨테이너는 그중 max-width와 양옆 margin: auto로 내용을 가운데에 모으는 상자예요.',p:'본문을 최대 1200px 컨테이너로 가운데 정렬해줘',r:['Max Width','Wrapper'],l:1,o:0,v:'u-front-container'},
+ {en:'Container',ko:'컨테이너 · 감싸는 틀',d:'내용을 일정 너비로 가운데 모아 주는 바깥 상자.',x:'컨테이너와 래퍼(Wrapper)는 표준 용어가 아니라 팀마다 쓰는 관례 이름이에요. 흔히 컨테이너는 max-width와 양옆 margin: auto로 내용의 폭을 제한하고 가운데로 모으는 상자를 말해요. "래퍼는 1개, 컨테이너는 여러 개" 같은 규칙도 표준이 아니니 팀에서 쓰는 이름을 따라요.',xs:'이름이 겹치는 경우',xd:['CSS 컨테이너 쿼리(`@container`)에서 말하는 컨테이너는 `container-type`을 준 조상 요소예요. 폭 상자인 컨테이너와 이름만 같으니, 지시할 때는 폭 상자인지 컨테이너 쿼리 기준 상자인지 나눠서 말해요.',{tbl:[['이름','무엇','역할','흔한 예'],['Container','폭 상자','`max-width`와 `margin: auto`로 가운데 모음','최대 1200px 본문 틀'],['Wrapper','감싼 상자','폭과 상관없이 요소를 묶음','제목과 버튼을 감싼 `div`'],['컨테이너 쿼리 컨테이너','`container-type`을 준 조상','안쪽 요소가 이 상자 폭에 맞춰 모양을 바꿈','칸이 좁아지면 카드를 세로로 바꿈']]}],p:'본문을 최대 1200px 컨테이너로 가운데 정렬해줘',r:['Max Width','Wrapper'],l:1,o:0,v:'u-front-container'},
  {en:'Max Width',ko:'최대 너비',d:'아무리 화면이 넓어도 이 이상은 커지지 않게 막는 값.',x:'width는 늘 그 너비로 고정하고, max-width는 그보다 커지지만 않게 막아서 좁은 화면에서는 알아서 줄어요. 글줄이 너무 길면 읽기 힘들어서 본문에 많이 써요.',p:'큰 모니터에서 글줄이 너무 길어. 본문 max-width를 720px로 해줘',r:['Container'],l:1,o:1,u:MDN('Web/CSS/max-width'),v:'u-front-max-width'},
  {en:'Column',ko:'단 · 열 · 컬럼',d:'화면을 세로로 나눈 칸. 2단, 3단 배치.',x:'단은 세로로 나눈 칸이고, 행(Row)은 가로로 늘어선 한 줄이에요. CSS Grid에서는 grid-template-columns로 단의 개수와 너비를 정해요.',p:'PC에선 2단, 휴대폰에선 1단으로 해줘',r:['CSS Grid','Row'],l:1,o:0,v:'u-front-column'},
  {en:'Row',ko:'행 · 줄 · 로우',d:'가로로 늘어선 한 줄.',x:'행은 가로로 늘어선 한 줄이고, 단(Column)은 세로로 나눈 칸이에요. flex는 flex-direction: row가 기본이라 상자들이 가로 한 줄로 놓여요.',p:'아이콘들을 한 row에 나란히 놓아줘',r:['Column'],l:1,o:0,v:'flex'},
  {en:'Center Alignment',ko:'가운데 정렬',d:'요소를 가로·세로 가운데에 놓는 것. 가장 자주 하는 요청이에요.',x:'가로 가운데는 margin: 0 auto나 text-align: center로, 가로세로 모두는 flex에 justify-content와 align-items를 center로 주면 돼요. 글자만 가운데로 할지, 상자 자체를 가운데로 놓을지에 따라 쓰는 방법이 달라요.',p:'로딩 아이콘을 화면 정가운데에 놓아줘',r:['Align Items','Justify Content'],l:1,o:0,v:'align'},
  {en:'Full Width',ko:'꽉 찬 너비 · 풀 와이드',d:'화면 양 끝까지 꽉 차는 너비.',x:'꽉 찬 너비는 화면 끝까지 닿고, 컨테이너(Container)는 정해 둔 너비 안에 내용을 모아요. 배경은 꽉 차게 깔고 글은 컨테이너 안에 두는 방식을 많이 써요.',p:'히어로 배경 이미지는 full width로, 글은 가운데 컨테이너 안에 넣어줘',r:['Container'],l:1,o:0,v:'u-front-full-width'},
- {en:'Wrapper',ko:'래퍼 · 감싸기',d:'여러 요소를 한 덩어리로 묶으려고 감싸는 상자.',x:'래퍼는 묶으려고 감싼 상자이고, 컨테이너(Container)는 그중 너비를 정해 가운데로 모으는 상자예요. 감싸는 상자가 많아지면 HTML이 복잡해져서 꼭 필요할 때만 써요.',p:'제목과 버튼을 wrapper div로 감싸서 같이 움직이게 해줘',r:['Container'],l:2,o:0,v:'u-front-wrapper'},
+ {en:'Wrapper',ko:'래퍼 · 감싸기',d:'여러 요소를 한 덩어리로 묶으려고 감싸는 상자.',x:'래퍼는 폭과 상관없이 요소 몇 개를 같이 움직이거나 꾸미려고 감싼 상자를 두루 부르는 관례 이름이에요. 컨테이너(Container)는 그중 폭을 제한해 가운데로 모으는 상자를 가리킬 때가 많아요. 감싸는 상자가 겹겹이 늘면 HTML이 복잡해져서 꼭 필요할 때만 써요.',xs:'컨테이너와 비교',xd:[{tbl:[['이름','감싸는 것','역할','흔한 예'],['Wrapper','묶고 싶은 요소 몇 개','같이 움직이고 꾸미려고 감쌈','제목과 버튼을 감싼 `div`, 그림자를 줄 바깥 상자'],['Container','한 구역의 내용 전체','폭을 제한하고 가운데로 모음','`max-width: 1200px` 본문 틀'],['그냥 `div`','아무것이나','뜻 없이 묶기만 함','스타일을 붙이려고 넣은 상자']]}],p:'제목과 버튼을 wrapper div로 감싸서 같이 움직이게 해줘',r:['Container'],l:2,o:0,v:'u-front-wrapper'},
  {en:'Flex Wrap',ko:'줄바꿈 배치',d:'flex 상자가 한 줄에 다 안 들어갈 때 다음 줄로 넘기는 설정.',x:'기본값 nowrap에서는 상자가 넘쳐도 한 줄에 몰려 줄어들거나 밖으로 넘치고, wrap으로 바꾸면 다음 줄로 내려가요. 줄 사이 간격은 gap으로 함께 정해요.',p:'태그가 넘치면 다음 줄로 내려가게 flex-wrap: wrap 해줘',r:['Flexbox'],l:2,o:1,u:MDN('Web/CSS/flex-wrap'),v:'chip'},
  {en:'Aspect Ratio',ko:'화면비 · 비율 고정',d:'가로세로 비율(16:9, 1:1)을 고정하는 것.',x:'aspect-ratio: 16 / 9처럼 적으면 너비만 정해도 높이가 비율에 맞춰 정해져요. 틀 안의 사진을 어떻게 채울지는 object-fit으로 함께 정해요.',p:'썸네일을 모두 16:9 비율로 맞춰줘',r:['Object Fit'],l:1,o:1,u:MDN('Web/CSS/aspect-ratio'),v:'aspect'},
  {en:'Object Fit',ko:'이미지 채우기 방식',d:'틀과 이미지 비율이 다를 때 잘라서 채울지(cover), 다 보이게 할지(contain) 정하는 것.',x:'cover는 비율을 지키며 틀을 꽉 채우고 넘친 부분을 잘라요. contain은 비율을 지키며 전체가 보이게 줄여서 빈 곳이 생길 수 있고, 기본값 fill은 비율을 무시하고 늘려서 찌그러져요.',p:'사진이 찌그러져. object-fit: cover로 잘라서 채워줘',r:['Aspect Ratio'],l:2,o:1,u:MDN('Web/CSS/object-fit'),v:'u-front-object-fit',sy:['사진이 찌그러져요']},
@@ -3875,7 +3889,7 @@ T('test','tip',[
 <script>
 /* ===== 기획 · 문서 ===== */
 T('plan','basic',[
- {en:'Planning',ko:'기획 · 무엇을 왜 만들지 정하기',d:'무엇을, 누구를 위해, 왜 만들지 만들기 전에 정하는 일이에요.',x:'기획 없이 바로 만들면 다 만든 뒤에 "이게 아닌데"가 나오기 쉬워요. 목표 → 요구사항 → 화면 순서로 좁혀 가요.',p:'만들기 전에 이 앱의 기획부터 같이 정리해줘. 목표, 사용자, 꼭 필요한 기능 순서로',r:['Plan First','Requirement'],l:1,o:0,v:'u-planning'},
+ {en:'Planning',ko:'기획 · 무엇을 왜 만들지 정하기',d:'무엇을, 누구를 위해, 왜 만들지 만들기 전에 정하는 일이에요.',x:'기획 없이 바로 만들면 다 만든 뒤에 "이게 아닌데"가 나오기 쉬워요. 목표, 요구사항, 화면 순서로 좁혀 가요.',p:'만들기 전에 이 앱의 기획부터 같이 정리해줘. 목표, 사용자, 꼭 필요한 기능 순서로',r:['Plan First','Requirement'],l:1,o:0,v:'u-planning'},
  {en:'Requirement',ko:'요구사항 · 꼭 할 수 있어야 하는 것',d:'만들 것이 무엇을 할 수 있어야 하는지 적어 둔 조건이에요.',x:'"쉽게 로그인"보다 "이메일과 비밀번호로 로그인해요"처럼 됐는지 확인할 수 있게 써요. 번호를 붙이면 "R2 고쳐줘"처럼 짧게 가리킬 수 있어요.',p:'장보기 앱의 요구사항을 번호를 붙여 목록으로 정리해줘. 한 줄에 한 가지만',r:['Spec','Specific Request','Constraint'],l:1,o:0,v:'u-requirement'},
  {en:'Feature',ko:'기능 · 사용자가 할 수 있는 일 하나',d:'앱에서 사용자가 할 수 있는 일 하나하나를 기능이라고 불러요.',x:'"로그인", "검색", "장바구니"처럼 이름을 붙여 나누면 무엇이 됐고 무엇이 남았는지 세기 쉬워요.',p:'장보기 앱의 기능 목록을 지금 꼭 필요한 것과 나중에 할 것으로 나눠줘',r:['MVP','Requirement'],l:1,o:0,v:'u-feature'},
  {en:'User Story',ko:'사용자 스토리 · 사용자 입장에서 쓴 요구',d:'누가, 무엇을, 왜 하고 싶은지를 사용자 입장의 한 문장으로 적은 거예요.',x:'흔히 "○○로서 △△하고 싶다. □□이니까" 꼴로 써요. 기능 이름만 적을 때보다 왜 필요한지가 잘 보여서 더 나은 방법을 떠올리기 쉬워요.',p:'장바구니 기능을 사용자 스토리로 써줘. 누가, 무엇을, 왜 하고 싶은지 한 문장으로',r:['Requirement','Acceptance Criteria'],l:2,o:0,v:'u-user-story'},
@@ -3940,7 +3954,7 @@ T('plan','docs',[
  {en:'Technical Design Document',ko:'기술 설계서 · 어떻게 만들지 정한 문서',d:'기능을 어떤 구조와 기술로 만들지 개발자가 정리한 문서예요.',x:'흔히 구조, 데이터 모양, API, 검토한 다른 방법을 적어요. 기획 문서가 "무엇"이라면 기술 설계서는 "어떻게"예요. 회사마다 양식이 달라요.',p:'장바구니 저장 기능의 기술 설계서를 써줘. 구조, 데이터, API, 다른 방법 비교까지',r:['API Documentation','ADR'],l:3,o:0,v:'u-technical-design-document'},
  {en:'Meeting Minutes',ko:'회의록 · 회의에서 정한 것을 적은 기록',d:'회의에서 무엇을 정했고 누가 무엇을 할지 적은 기록이에요.',x:'흔히 날짜, 참석자, 정한 것, 할 일과 담당자를 적어요. 회의가 끝나면 바로 나눠서 모두 같은 내용을 보게 해요. 회사마다 양식이 달라요.',p:'오늘 회의 메모를 회의록으로 정리해줘. 정한 것과 할 일, 담당자를 나눠서',r:['Meeting','Owner'],l:1,o:0,v:'u-meeting-minutes'},
  {en:'Project Proposal',ko:'프로젝트 제안서 · 해 보자고 설득하는 문서',d:'새 프로젝트를 왜, 무엇을, 얼마나 들여 할지 적어 허락을 구하는 문서예요.',x:'흔히 문제, 해결 방법, 기대 효과, 필요한 기간과 비용을 적어요. 승인을 받으면 기획이 시작돼요. 회사마다 양식이 달라요.',p:'장보기 앱 프로젝트 제안서를 써줘. 문제, 해결, 기대 효과, 기간과 비용 순서로',r:['Goal','Stakeholder','Approval'],l:2,o:0,v:'u-project-proposal'},
- {en:'WBS',ko:'WBS · 일을 잘게 나눈 목록',d:'큰 일을 작은 일로 계속 나누고 번호를 붙인 목록이에요.',x:'Work Breakdown Structure의 줄임말이에요. 1, 1.1, 1.2처럼 번호로 단계를 나눠요. 흔히 가장 작은 일은 추정하고 맡길 수 있을 만큼 나눠요. 회사마다 양식이 달라요.',p:'장보기 앱 만들기를 WBS로 나눠줘. 1, 1.1 번호를 붙여서',r:['Estimate'],l:2,o:0,v:'u-wbs'},
+ {en:'WBS',ko:'WBS · 일을 잘게 나눈 목록',d:'큰 일을 작은 일로 계속 나누고 번호를 붙인 목록이에요.',x:'Work Breakdown Structure의 줄임말이에요. 1, 1.1, 1.2처럼 번호로 단계를 나눠요. 흔히 가장 작은 일은 추정하고 맡길 수 있을 만큼 나눠요.',xs:'양식',xd:'회사마다 양식이 달라요. 번호를 붙인 목록이나 표로 쓰는 곳도 있고, 위에서 아래로 갈라지는 나무 모양 그림으로 그리는 곳도 있어요.',p:'장보기 앱 만들기를 WBS로 나눠줘. 1, 1.1 번호를 붙여서',r:['Estimate'],l:2,o:0,v:'u-wbs'},
  {en:'Test Plan',ko:'테스트 계획서 · 무엇을 어떻게 확인할지 정한 문서',d:'무엇을, 언제, 어떤 방법으로 테스트할지 미리 정한 문서예요.',x:'흔히 범위, 방법, 일정, 통과 기준을 적어요. 테스트 케이스는 이 계획에 따라 만든 확인 항목 하나하나예요. 회사마다 양식이 달라요.',p:'장바구니 기능 테스트 계획서를 써줘. 범위, 방법, 일정, 통과 기준까지',r:['Test Case','Regression Test'],l:3,o:0,v:'u-test-plan'},
  {en:'User Manual',ko:'사용 설명서 · 쓰는 법을 알려 주는 문서',d:'사용자가 앱을 어떻게 쓰는지 단계별로 알려 주는 문서예요.',x:'흔히 목차, 시작하기, 기능별 사용법, 문제 해결 순서로 써요. 개발자의 말이 아니라 쓰는 사람의 말로 써요. 회사마다 양식이 달라요.',p:'장보기 앱 사용 설명서를 써줘. 목차, 시작하기, 주문하는 법, 문제 해결 순서로',r:['Table of Contents','README'],l:1,o:0,v:'u-user-manual'},
  {en:'Runbook',ko:'런북 · 문제가 생기면 따라 하는 절차서',d:'서버가 느려지는 것처럼 정해진 상황에서 할 일을 순서대로 적은 절차서예요.',x:'흔히 상황, 확인할 것, 할 일 순서, 안 되면 연락할 사람을 적어요. 급할 때 봐도 그대로 따라 할 수 있게 짧게 써요. 회사마다 양식이 달라요.',p:'결제 서버가 느려질 때 쓸 런북을 써줘. 확인할 것, 할 일 순서, 연락할 사람까지',r:['Incident','Rollback','Monitoring'],l:3,o:0,v:'u-runbook'},
@@ -4457,7 +4471,7 @@ const ICON = {
   copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
   play:'<path d="M7 5l12 7-12 7z"/>', pause:'<path d="M8 5v14M16 5v14"/>', replay:'<path d="M4 12a8 8 0 1 0 3-6.3"/><path d="M4 4v5h5"/>',
   home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', key:'<path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/>',
-  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', swap:'<path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/>', check:'<path d="M5 12l5 5L20 7"/>', ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', swap:'<path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/>', check:'<path d="M5 12l5 5L20 7"/>', chev:'<path d="M9 6l6 6-6 6"/>', ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',
   alert:'<path d="M12 7v6"/><path d="M12 17h.01"/>'    // 원은 토스트 CSS 배경이 그린다
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -9460,7 +9474,7 @@ const visual = t => {
     h = `<div class="flow">${v.flow.map((n, i) => (i ? `<div class="edge"><span>${esc((v.e||[])[i-1]||'')}</span><div class="ln"></div><span>→</span></div>` : '') +
       `<div class="node${(v.hl||[]).includes(i) ? ' hl' : ''}">${esc(n)}</div>`).join('')}</div>`; m = 1;
   } else if (v && v.stack) h = `<div class="stack">${v.stack.map((n,i) => `<div class="${(v.hl||[]).includes(i)?'hl':''}">${esc(n)}</div>`).join('')}</div>`;
-  else if (v && v.tbl) h = `<table class="tbl"><tr>${v.tbl[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr>${v.tbl.slice(1).map((r,i) => `<tr class="${(v.hl||[]).includes(i)?'hl':''}">${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+  else if (v && v.tbl) h = tblHtml(v.tbl, {hl: v.hl});
   else if (v && v.code) h = `<div class="codebox">${esc(v.code).replace(/\/\/[^\n]*|#[^\n]*/g, s => `<span class="c">${s}</span>`)}</div>`;
   else if (v && v.tree) h = `<div class="tree">${v.tree.map((l,i) => (v.hl||[]).includes(i) ? `<span class="hl">${esc(l)}</span>` : esc(l)).join('\n')}</div>`;
   else if (v && v.page) h = `<div class="page">${[['hd','헤더'],['nv','내비게이션'],['hr','히어로'],['mn','본문'],['sd','사이드바'],['ft','푸터']].map(([a,n]) => `<div style="grid-area:${a}" class="${v.page===a?'hl':''}">${n}</div>`).join('')}</div>`;
@@ -9473,11 +9487,17 @@ const visual = t => {
   return {h, lab, m, cap, init};
 };
 /* ---------- render pieces ---------- */
+const tblHtml = (rows, {hl = [], cell = esc, head = false} = {}) => `<table class="tbl"><tr>${rows[0].map(x => `<th${head ? ' scope="col"' : ''}>${cell(x)}</th>`).join('')}</tr>${rows.slice(1).map((r, i) =>
+  `<tr${head ? '' : ` class="${hl.includes(i) ? 'hl' : ''}"`}>${r.map((x, j) => head && !j ? `<th scope="row">${cell(x)}</th>` : `<td>${cell(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+const xdText = xd => [].concat(xd || []).flatMap(it => typeof it === 'string' ? [it] : it.li || it.tbl.flat()).join('\n');
+const moreHtml = t => t.xd ? `<details class="more"><summary>${ic('chev')}<span>자세히 보기 · ${esc(t.xs)}</span></summary><div class="more-body">${[].concat(t.xd).map(it =>
+  typeof it === 'string' ? `<p>${fmt(it)}</p>` : it.li ? `<ul>${it.li.map(s => `<li>${fmt(s)}</li>`).join('')}</ul>` :
+  `<div class="more-tbl" role="region" tabindex="0" aria-label="${esc(t.en)} 비교표">${tblHtml(it.tbl, {cell: fmt, head: true})}</div>`).join('')}</div></details>` : '';
 const lvl = n => `<span class="lvl" aria-label="난이도 ${['쉬움','보통','어려움'][n-1]}">${[1,2,3].map(i => `<i class="${i<=n?'on':''}"></i>`).join('')}</span> ${['쉬움','보통','어려움'][n-1]}`;
 const plate = t => {
   const c = catById.get(t.c), s = c.secs.find(x => x.id === t.s);
   const rows = [['정의', t.d], t.x && ['헷갈림', t.x], t.j && ['현업 은어', t.j], t.ps && ['Windows PowerShell', t.ps]].filter(Boolean)
-    .map(([k, v]) => `<div class="row"><b>${k}</b><span>${fmt(v)}</span></div>`).join('');
+    .map(([k, v]) => `<div class="row"><b>${k}</b><span>${fmt(v)}</span></div>${k === '헷갈림' ? moreHtml(t) : ''}`).join('');
   const says = [].concat(t.p || []).map(p => `<div class="say"><p><span class="say-lab">말하기 예문</span>${fmt(p)}</p><button class="copy" data-copy="${esc(p.replace(/`/g,''))}">${ic('copy')}복사</button></div>`).join('');
   const rel = (t.r || []).map(n => { const r = find(n, t.c); return r ? `<a href="#/t/${r.id}">${esc(r.en)}</a>` : `<span>${esc(n)}</span>`; }).join('');
   const src = t.o ? (t.u ? `<a class="tag" href="${esc(t.u)}" target="_blank" rel="noopener">공식 문서 ${ic('ext')}</a>` : `<span class="tag">공식</span>`) : `<span class="tag prac">실무</span>`;
@@ -9602,7 +9622,7 @@ function search(q){
     if (f.j.includes(s)) return 4;
     if (f.txt.includes(s)) return 5; return 9; };
   const score = t => { let f = searchCache.get(t);
-    if (!f) searchCache.set(t, f = {t, en: norm(t.en), ko: norm(t.ko), j: [t.j, ...(t.sy||[])].map(norm).join('\n'), txt: [t.d, t.x, ...[].concat(t.p||[])].map(norm).join('\n')});    // 항목 경계를 넘는 일치 막기
+    if (!f) searchCache.set(t, f = {t, en: norm(t.en), ko: norm(t.ko), j: [t.j, ...(t.sy||[])].map(norm).join('\n'), txt: [t.d, t.x, ...[].concat(t.p||[]), ...xdText(t.xd).split('\n'), t.xs].map(norm).join('\n')});    // 항목 경계를 넘는 일치 막기
     const whole = tier(f, n, sets[0]); let words = multi ? 1 : 9;
     for (let i = 0; multi && i < toks.length && words < 9; i++) words = Math.max(words, tier(f, toks[i], sets[i + 1]));    // 한 단어라도 9면 멈춘다
     return Math.min(whole, words); };    // 9면 결과에서 뺀다
