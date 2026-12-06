@@ -54,7 +54,7 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
   padding:26px 18px 30px;scrollbar-width:thin}
 .brand{display:block;text-decoration:none;font-family:var(--serif);font-weight:800;font-size:23px;letter-spacing:-.02em;line-height:1.2}
 .vol{font-size:12.5px;color:var(--moss);font-weight:700;margin:6px 0 20px}
-.navlinks{display:flex;gap:6px;margin-bottom:18px}
+.navlinks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .navlinks a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-size:13px;
   border:1px solid var(--rule);border-radius:8px;padding:7px 4px;color:var(--muted)}
 @media (hover:hover){.navlinks a:hover{border-color:var(--ink);color:var(--ink)}}
@@ -1781,7 +1781,7 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
 
 /* ---------- responsive ---------- */
 /* ---------- 구조 지도 ---------- */
-.navlinks{flex-wrap:wrap}.navlinks a[href="#/map"]{flex-basis:100%}
+.navlinks a[href="#/map"]{flex-basis:100%}
 .map-lvs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 14px}
 .map-lv{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--plate);font-size:13px;font-weight:700;color:var(--muted)}
 .map-lv b{color:var(--moss);font-variant-numeric:tabular-nums}
@@ -4117,20 +4117,20 @@ T('plan','adv',[
  {en:'Mermaid',ko:'머메이드 · 글로 쓰는 그림',d:'정해진 글자 규칙으로 쓰면 순서도 같은 그림으로 바꿔 주는 도구예요.',x:'flowchart TD로 시작하고 A --> B처럼 화살표로 이어요. {}로 감싼 칸은 마름모가 되고, -->|예|처럼 화살표에 이름을 붙여요. 한글 글자는 A["상품 담기"]처럼 큰따옴표로 감싸요.',p:'로그인 흐름을 Mermaid 순서도 코드로 써줘. 갈림길은 {}로',r:['Flowchart','Markdown'],l:2,o:1,u:'https://mermaid.js.org/syntax/flowchart.html',v:'u-mermaid'},
 ]);
 T('plan','docs',[
- {en:'PRD',ko:'PRD · 제품 요구사항 문서',d:'만들 제품이 무엇이고 왜 필요한지, 무엇을 해야 하는지 적은 문서예요.',x:'Product Requirements Document의 줄임말이에요. 흔히 목표, 사용자, 요구사항, 범위 밖을 적어요. 회사마다 양식이 달라요.',p:'장보기 앱 PRD를 써줘. 목표, 사용자, 요구사항, 범위 밖 순서로',r:['Spec','MVP'],l:2,o:0,v:'u-prd'},
- {en:'Functional Specification',ko:'기능 명세서 · 기능이 어떻게 동작하는지 적은 문서',d:'기능 하나하나가 어떤 입력에 어떻게 동작하는지 자세히 적은 문서예요.',x:'PRD가 무엇을 만들지 적는다면, 기능 명세서는 흔히 무엇을 누르면 어떻게 되고 틀린 값이면 어떻게 되는지까지 적어요. 회사마다 양식이 달라요.',p:'장바구니 기능 명세서를 써줘. 입력, 동작, 오류 처리를 기능마다 나눠서',r:['Spec','Pseudocode','Edge Case'],l:3,o:0,v:'u-functional-specification'},
- {en:'Screen Design Document',ko:'화면 설계서 · 화면마다 무엇이 어디 있는지 적은 문서',d:'화면 그림에 번호를 붙이고 번호마다 무엇을 하는지 설명한 문서예요.',x:'흔히 와이어프레임 옆에 번호별 설명표를 둬요. 기획자, 디자이너, 개발자가 같은 번호로 이야기할 수 있어요. 회사마다 양식이 달라요.',p:'장바구니 화면 설계서를 만들어줘. 화면 요소에 번호를 붙이고 번호별 설명표로',r:['Mockup','Design Spec','Wireframe'],l:2,o:0,v:'u-screen-design-document'},
- {en:'Technical Design Document',ko:'기술 설계서 · 어떻게 만들지 정한 문서',d:'기능을 어떤 구조와 기술로 만들지 개발자가 정리한 문서예요.',x:'흔히 구조, 데이터 모양, API, 검토한 다른 방법을 적어요. 기획 문서가 "무엇"이라면 기술 설계서는 "어떻게"예요. 회사마다 양식이 달라요.',p:'장바구니 저장 기능의 기술 설계서를 써줘. 구조, 데이터, API, 다른 방법 비교까지',r:['API Documentation','ADR'],l:3,o:0,v:'u-technical-design-document'},
- {en:'Meeting Minutes',ko:'회의록 · 회의에서 정한 것을 적은 기록',d:'회의에서 무엇을 정했고 누가 무엇을 할지 적은 기록이에요.',x:'흔히 날짜, 참석자, 정한 것, 할 일과 담당자를 적어요. 회의가 끝나면 바로 나눠서 모두 같은 내용을 보게 해요. 회사마다 양식이 달라요.',p:'오늘 회의 메모를 회의록으로 정리해줘. 정한 것과 할 일, 담당자를 나눠서',r:['Meeting','Owner'],l:1,o:0,v:'u-meeting-minutes'},
- {en:'Project Proposal',ko:'프로젝트 제안서 · 해 보자고 설득하는 문서',d:'새 프로젝트를 왜, 무엇을, 얼마나 들여 할지 적어 허락을 구하는 문서예요.',x:'흔히 문제, 해결 방법, 기대 효과, 필요한 기간과 비용을 적어요. 승인을 받으면 기획이 시작돼요. 회사마다 양식이 달라요.',p:'장보기 앱 프로젝트 제안서를 써줘. 문제, 해결, 기대 효과, 기간과 비용 순서로',r:['Goal','Stakeholder','Approval'],l:2,o:0,v:'u-project-proposal'},
+ {en:'PRD',ko:'PRD · 제품 요구사항 문서',d:'만들 제품이 무엇이고 왜 필요한지, 무엇을 해야 하는지 적은 문서예요.',x:'Product Requirements Document의 줄임말이에요. 흔히 목표, 사용자, 요구사항, 범위 밖을 적어요. 범위 밖을 적어 두면 만들지 않기로 한 기능을 두고 나중에 다투지 않아요.',p:'장보기 앱 PRD를 써줘. 목표, 사용자, 요구사항, 범위 밖 순서로',r:['Spec','MVP'],l:2,o:0,v:'u-prd'},
+ {en:'Functional Specification',ko:'기능 명세서 · 기능이 어떻게 동작하는지 적은 문서',d:'기능 하나하나가 어떤 입력에 어떻게 동작하는지 자세히 적은 문서예요.',x:'PRD가 무엇을 만들지 적는다면, 기능 명세서는 흔히 무엇을 누르면 어떻게 되고 틀린 값이면 어떻게 되는지까지 적어요. 개발자와 테스트 담당자가 이 문서를 보고 만들고 확인해요.',p:'장바구니 기능 명세서를 써줘. 입력, 동작, 오류 처리를 기능마다 나눠서',r:['Spec','Pseudocode','Edge Case'],l:3,o:0,v:'u-functional-specification'},
+ {en:'Screen Design Document',ko:'화면 설계서 · 화면마다 무엇이 어디 있는지 적은 문서',d:'화면 그림에 번호를 붙이고 번호마다 무엇을 하는지 설명한 문서예요.',x:'흔히 와이어프레임 옆에 번호별 설명표를 둬요. 기획자, 디자이너, 개발자가 같은 번호로 이야기할 수 있어요. 화면이 바뀌면 번호와 설명표도 함께 고쳐야 어긋나지 않아요.',p:'장바구니 화면 설계서를 만들어줘. 화면 요소에 번호를 붙이고 번호별 설명표로',r:['Mockup','Design Spec','Wireframe'],l:2,o:0,v:'u-screen-design-document'},
+ {en:'Technical Design Document',ko:'기술 설계서 · 어떻게 만들지 정한 문서',d:'기능을 어떤 구조와 기술로 만들지 개발자가 정리한 문서예요.',x:'흔히 구조, 데이터 모양, API, 검토한 다른 방법을 적어요. 기획 문서가 "무엇"이라면 기술 설계서는 "어떻게"예요. 만들기 전에 다른 개발자에게 검토받아 큰 실수를 미리 잡아요.',p:'장바구니 저장 기능의 기술 설계서를 써줘. 구조, 데이터, API, 다른 방법 비교까지',r:['API Documentation','ADR'],l:3,o:0,v:'u-technical-design-document'},
+ {en:'Meeting Minutes',ko:'회의록 · 회의에서 정한 것을 적은 기록',d:'회의에서 무엇을 정했고 누가 무엇을 할지 적은 기록이에요.',x:'흔히 날짜, 참석자, 정한 것, 할 일과 담당자를 적어요. 회의가 끝나면 바로 나눠서 모두 같은 내용을 보게 해요. 할 일에 담당자와 기한이 없으면 아무도 하지 않기 쉬워요.',p:'오늘 회의 메모를 회의록으로 정리해줘. 정한 것과 할 일, 담당자를 나눠서',r:['Meeting','Owner'],l:1,o:0,v:'u-meeting-minutes'},
+ {en:'Project Proposal',ko:'프로젝트 제안서 · 해 보자고 설득하는 문서',d:'새 프로젝트를 왜, 무엇을, 얼마나 들여 할지 적어 허락을 구하는 문서예요.',x:'흔히 문제, 해결 방법, 기대 효과, 필요한 기간과 비용을 적어요. 승인을 받으면 기획이 시작돼요. 무엇을 만들지 자세히 적는 PRD와 달리, 제안서는 할지 말지를 정하는 문서예요.',p:'장보기 앱 프로젝트 제안서를 써줘. 문제, 해결, 기대 효과, 기간과 비용 순서로',r:['Goal','Stakeholder','Approval'],l:2,o:0,v:'u-project-proposal'},
  {en:'WBS',ko:'WBS · 일을 잘게 나눈 목록',d:'큰 일을 작은 일로 계속 나누고 번호를 붙인 목록이에요.',x:'Work Breakdown Structure의 줄임말이에요. 1, 1.1, 1.2처럼 번호로 단계를 나눠요. 흔히 가장 작은 일은 추정하고 맡길 수 있을 만큼 나눠요.',xs:'양식',xd:'회사마다 양식이 달라요. 번호를 붙인 목록이나 표로 쓰는 곳도 있고, 위에서 아래로 갈라지는 나무 모양 그림으로 그리는 곳도 있어요.',p:'장보기 앱 만들기를 WBS로 나눠줘. 1, 1.1 번호를 붙여서',r:['Estimate'],l:2,o:0,v:'u-wbs'},
- {en:'Test Plan',ko:'테스트 계획서 · 무엇을 어떻게 확인할지 정한 문서',d:'무엇을, 언제, 어떤 방법으로 테스트할지 미리 정한 문서예요.',x:'흔히 범위, 방법, 일정, 통과 기준을 적어요. 테스트 케이스는 이 계획에 따라 만든 확인 항목 하나하나예요. 회사마다 양식이 달라요.',p:'장바구니 기능 테스트 계획서를 써줘. 범위, 방법, 일정, 통과 기준까지',r:['Test Case','Regression Test'],l:3,o:0,v:'u-test-plan'},
- {en:'User Manual',ko:'사용 설명서 · 쓰는 법을 알려 주는 문서',d:'사용자가 앱을 어떻게 쓰는지 단계별로 알려 주는 문서예요.',x:'흔히 목차, 시작하기, 기능별 사용법, 문제 해결 순서로 써요. 개발자의 말이 아니라 쓰는 사람의 말로 써요. 회사마다 양식이 달라요.',p:'장보기 앱 사용 설명서를 써줘. 목차, 시작하기, 주문하는 법, 문제 해결 순서로',r:['Table of Contents','README'],l:1,o:0,v:'u-user-manual'},
- {en:'Runbook',ko:'런북 · 문제가 생기면 따라 하는 절차서',d:'서버가 느려지는 것처럼 정해진 상황에서 할 일을 순서대로 적은 절차서예요.',x:'흔히 상황, 확인할 것, 할 일 순서, 안 되면 연락할 사람을 적어요. 급할 때 봐도 그대로 따라 할 수 있게 짧게 써요. 회사마다 양식이 달라요.',p:'결제 서버가 느려질 때 쓸 런북을 써줘. 확인할 것, 할 일 순서, 연락할 사람까지',r:['Incident','Rollback','Monitoring'],l:3,o:0,v:'u-runbook'},
- {en:'FAQ',ko:'FAQ · 자주 묻는 질문',d:'사용자가 자주 묻는 질문과 답을 모아 둔 문서예요.',x:'Frequently Asked Questions의 줄임말이에요. 실제로 많이 들어온 질문부터 짧은 답으로 적어요. 회사마다 양식이 달라요.',p:'고객 문의를 보고 FAQ를 만들어줘. 많이 물은 순서로 질문 5개와 짧은 답을',r:['Onboarding','README'],l:1,o:0,v:'u-faq'},
- {en:'Glossary',ko:'용어집 · 팀이 쓰는 말 사전',d:'팀에서 쓰는 말과 그 뜻을 한곳에 모아 둔 목록이에요.',x:'같은 것을 사람마다 다른 이름으로 부르면 오해가 생겨요. 흔히 용어, 뜻, 쓰지 않을 말을 적어요. 회사마다 양식이 달라요.',p:'기획서에 나오는 용어로 용어집을 만들어줘. 용어, 뜻, 쓰지 않을 말 칸으로',r:['Write for the Reader','Single Source of Truth'],l:1,o:0,v:'u-glossary'},
- {en:'One-pager',ko:'원페이저 · 한 장으로 줄인 요약 문서',d:'계획이나 제안을 한 장 안에 요약해 빨리 읽게 만든 문서예요.',x:'흔히 문제, 해결, 목표, 일정, 필요한 것을 짧게 적어요. 바쁜 사람이 먼저 읽고 자세한 문서로 넘어가요. 회사마다 양식이 달라요.',p:'이 기획서를 원페이저로 줄여줘. 문제, 해결, 목표, 일정, 필요한 것만',r:['Goal','Approval'],l:2,o:0,v:'u-one-pager'},
- {en:'Gantt Chart',ko:'간트 차트 · 막대로 그린 일정표',d:'할 일마다 언제 시작해 언제 끝나는지 가로 막대로 그린 일정표예요.',x:'세로에 할 일, 가로에 주나 날짜를 두고 막대 길이로 기간을 보여요. 막대가 겹치면 함께 하는 일이고, 앞 일이 늦으면 뒤 일이 밀리는지 보여요. 회사마다 양식이 달라요.',p:'WBS의 할 일로 4주짜리 간트 차트를 만들어줘. 겹치는 일도 보이게',r:['Milestone','Roadmap'],l:2,o:0,v:'u-gantt-chart'},
+ {en:'Test Plan',ko:'테스트 계획서 · 무엇을 어떻게 확인할지 정한 문서',d:'무엇을, 언제, 어떤 방법으로 테스트할지 미리 정한 문서예요.',x:'흔히 범위, 방법, 일정, 통과 기준을 적어요. 테스트 케이스는 이 계획에 따라 만든 확인 항목 하나하나예요.',p:'장바구니 기능 테스트 계획서를 써줘. 범위, 방법, 일정, 통과 기준까지',r:['Test Case','Regression Test'],l:3,o:0,v:'u-test-plan'},
+ {en:'User Manual',ko:'사용 설명서 · 쓰는 법을 알려 주는 문서',d:'사용자가 앱을 어떻게 쓰는지 단계별로 알려 주는 문서예요.',x:'흔히 목차, 시작하기, 기능별 사용법, 문제 해결 순서로 써요. 개발자의 말이 아니라 쓰는 사람의 말로 써요.',p:'장보기 앱 사용 설명서를 써줘. 목차, 시작하기, 주문하는 법, 문제 해결 순서로',r:['Table of Contents','README'],l:1,o:0,v:'u-user-manual'},
+ {en:'Runbook',ko:'런북 · 문제가 생기면 따라 하는 절차서',d:'서버가 느려지는 것처럼 정해진 상황에서 할 일을 순서대로 적은 절차서예요.',x:'흔히 상황, 확인할 것, 할 일 순서, 안 되면 연락할 사람을 적어요. 급할 때 봐도 그대로 따라 할 수 있게 짧게 써요.',p:'결제 서버가 느려질 때 쓸 런북을 써줘. 확인할 것, 할 일 순서, 연락할 사람까지',r:['Incident','Rollback','Monitoring'],l:3,o:0,v:'u-runbook'},
+ {en:'FAQ',ko:'FAQ · 자주 묻는 질문',d:'사용자가 자주 묻는 질문과 답을 모아 둔 문서예요.',x:'Frequently Asked Questions의 줄임말이에요. 실제로 많이 들어온 질문부터 짧은 답으로 적어요. 지어낸 질문으로 채우면 정작 사람들이 찾는 답이 빠지기 쉬워요.',p:'고객 문의를 보고 FAQ를 만들어줘. 많이 물은 순서로 질문 5개와 짧은 답을',r:['Onboarding','README'],l:1,o:0,v:'u-faq'},
+ {en:'Glossary',ko:'용어집 · 팀이 쓰는 말 사전',d:'팀에서 쓰는 말과 그 뜻을 한곳에 모아 둔 목록이에요.',x:'같은 것을 사람마다 다른 이름으로 부르면 오해가 생겨요. 흔히 용어, 뜻, 쓰지 않을 말을 적어요.',p:'기획서에 나오는 용어로 용어집을 만들어줘. 용어, 뜻, 쓰지 않을 말 칸으로',r:['Write for the Reader','Single Source of Truth'],l:1,o:0,v:'u-glossary'},
+ {en:'One-pager',ko:'원페이저 · 한 장으로 줄인 요약 문서',d:'계획이나 제안을 한 장 안에 요약해 빨리 읽게 만든 문서예요.',x:'흔히 문제, 해결, 목표, 일정, 필요한 것을 짧게 적어요. 바쁜 사람이 먼저 읽고 자세한 문서로 넘어가요.',p:'이 기획서를 원페이저로 줄여줘. 문제, 해결, 목표, 일정, 필요한 것만',r:['Goal','Approval'],l:2,o:0,v:'u-one-pager'},
+ {en:'Gantt Chart',ko:'간트 차트 · 막대로 그린 일정표',d:'할 일마다 언제 시작해 언제 끝나는지 가로 막대로 그린 일정표예요.',x:'세로에 할 일, 가로에 주나 날짜를 두고 막대 길이로 기간을 보여요. 막대가 겹치면 함께 하는 일이고, 앞 일이 늦으면 뒤 일이 밀리는지 보여요.',p:'WBS의 할 일로 4주짜리 간트 차트를 만들어줘. 겹치는 일도 보이게',r:['Milestone','Roadmap'],l:2,o:0,v:'u-gantt-chart'},
 ]);
 T('plan','tip',[
  {en:'TL;DR',ko:'TL;DR · 맨 위 한 줄 요약',d:'긴 글 맨 위에 핵심을 한두 줄로 먼저 적는 습관이에요.',x:'"Too long; didn\'t read"의 줄임말이에요. 바쁜 사람은 첫 줄만 읽고 넘어가기도 해요. 결론과 부탁할 일을 첫 줄에 두면 끝까지 안 읽어도 뜻이 전해져요.',p:'이 문서 맨 위에 TL;DR을 두 줄로 써줘. 결론과 내가 부탁할 일만',r:['One-pager'],l:1,o:0,v:'u-tl-dr'},
