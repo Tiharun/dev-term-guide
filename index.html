@@ -156,7 +156,21 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
 .act[aria-pressed=true] svg.i{fill:var(--mark-bg)}
 .row{display:grid;grid-template-columns:78px 1fr;gap:10px;font-size:15px;line-height:1.7;padding:9px 0;border-top:1px solid var(--rule-2)}.row>span{min-width:0;overflow-wrap:anywhere}
 .row>b{color:var(--moss);font-size:13.5px;padding-top:2px}
-.row code,.say code{font-family:var(--mono);font-size:.92em;background:var(--fig);padding:1px 5px;border-radius:4px}
+.row code,.say code,.more-body code{font-family:var(--mono);font-size:.92em;background:var(--fig);padding:1px 5px;border-radius:4px}
+.more{border:1px solid var(--rule);border-radius:10px;margin:6px 0 4px}
+.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:24px;padding:6px 10px;border-radius:10px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.5}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:hover{background:var(--fig)}
+.more[open]>summary{border-radius:10px 10px 0 0}
+.more>summary .i{width:16px;height:16px;transition:rotate .2s var(--ease)}
+.more[open]>summary .i{rotate:90deg}
+.more-body{border-top:1px solid var(--rule-2);padding:10px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+.more-body>*+*{margin-top:8px}
+.more-body ul{padding-left:20px}
+.more-tbl{overflow-x:auto}
+.more-tbl .tbl{box-shadow:none;overflow-wrap:normal}
+.more-tbl .tbl :is(th,td){min-width:6em;vertical-align:top}
+.more-tbl .tbl th[scope=row]{background:var(--plate);color:var(--ink);border:1px solid var(--rule)}
 .say{margin-top:10px;background:var(--mark-bg);border:1px solid #f3c9b2;border-radius:10px;padding:11px 12px 11px 14px;display:flex;gap:10px;align-items:flex-start}
 .say-lab{font-size:12px;font-weight:800;color:var(--mark-text);display:block;margin-bottom:2px}
 .say p{font-size:15px;line-height:1.6;flex:1}
@@ -1744,7 +1758,7 @@ a.tag:hover{background:var(--ink);color:#fff}
 @media (max-width:420px){.stage{padding-left:8px;padding-right:8px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .leaders line,.lab,.leaders circle,.stamp,.nav{transition:none}
+  .leaders line,.lab,.leaders circle,.stamp,.nav,.more>summary .i{transition:none}
   .stage [class*="mk-"]{transition:none!important}
 }
 /* Pin·외움 목록 창(설계서 §6) */
