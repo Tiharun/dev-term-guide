@@ -1826,6 +1826,7 @@ a.tag:hover{background:var(--ink);color:#fff}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <p id="cp-hint" class="sr"></p>
+<p id="pin-sr" class="sr" role="status"></p>
 <dialog id="rec" class="rec" aria-labelledby="rec-title"><div class="rec-box"><div class="rec-head"><h2 id="rec-title"></h2><button type="button" class="rec-x" data-rec="close"></button></div><div id="rec-body"></div><p id="rec-msg" class="rec-msg" role="status" aria-live="polite"></p><p id="rec-sr" class="sr" aria-live="polite"></p><input type="file" id="rec-file" accept=".json,application/json" hidden></div></dialog>
 
 <!-- 사이트 설정: 이름·문구는 여기서만 바꾸면 된다 -->
@@ -4557,6 +4558,8 @@ const pinsIn = list => list.filter(t => pins.has(t.id)).length;
 const catPins = c => pinsIn(TERMS.filter(t => t.c === c.id));
 const visibleTerms = (s, t) => pinOnly ? s.terms.filter(x => pins.has(x.id) || pinGhost.has(x.id) || x.id === t?.id) : s.terms;
 const pickSec = (c, sid) => c.secs.find(x => x.id === sid) || (pinOnly && c.secs.find(x => pinsIn(x.terms))) || c.secs[0];
+const pinFlip = id => { const on = !pins.has(id); on ? pins.add(id) : pins.delete(id); store.set('pins', pins);    // 핀 꽂기·빼기. 필터를 켠 채 빼면 이 화면에서는 남긴다
+  if (pinOnly) on ? pinGhost.delete(id) : pinGhost.add(id); return on; };
 const secCnt = s => { if (!pinOnly) return {txt: String(s.terms.length), zero: false}; const n = pinsIn(s.terms); return {txt: PIN_TEXT.cnt(n), zero: !n}; };
 
 /* ---------- visuals ---------- */
@@ -9860,17 +9863,21 @@ const recOut = e => { const r = recEl.getBoundingClientRect(); return e.clientX 
 recEl.addEventListener('pointerdown', e => { recDown = e.target === recEl && recOut(e); });
 recEl.addEventListener('click', e => { if (recDown && e.target === recEl && recOut(e)) closeRec(); recDown = false; });    // 바깥(배경)에서 눌러 바깥에서 뗄 때만 닫는다(테두리·스크롤 막대는 창 안)
 document.addEventListener('animationend', e => { if (e.animationName === 'rec-bump') e.target.classList.remove('bump'); });
-function syncRecords(){    // 핀·외움 기록이 통째로 바뀐 뒤 화면을 맞춘다(다른 탭 변경, 불러오기)
+function redrawView(){ const y = scrollY; route(); $('#view .flash')?.classList.remove('flash'); scrollTo(0, y); }    // 같은 주소를 다시 그린다(스크롤 그대로, 카드 반짝임 없이)
+function syncRecords({view = pinOnly} = {}){    // 핀·외움 기록이 통째로 바뀐 뒤 화면을 맞춘다(다른 탭 변경, 불러오기). 핀 필터가 켜져 있으면 보이는 카드도 바뀌므로 본문을 다시 그린다
   document.querySelectorAll('[data-pin]').forEach(b => b.setAttribute('aria-pressed', pins.has(b.dataset.pin)));
   document.querySelectorAll('[data-learn]').forEach(b => { const on = learned.has(b.dataset.learn); b.setAttribute('aria-pressed', on); b.closest('.plate')?.classList.toggle('learned', on); });
   if (hashParts()[0] === 'pins') { const y = scrollY; $('#view').innerHTML = viewPins(); observe(); scrollTo(0, y); }    // 목록만 다시 그려 스크롤·목차를 그대로 둔다(창이 열려 있으면 닫힐 때 초점은 새 아이콘으로)
+  else if (view && ['', 'c', 't'].includes(hashParts()[0])) redrawView();
   renderNavKeep();
 }
-addEventListener('storage', e => {    // 다른 탭에서 바꾼 핀·외움을 이 탭에도 맞춘다(오래된 기록으로 덮어쓰거나 내보내지 않게)
+addEventListener('storage', e => {    // 다른 탭에서 바꾼 핀·외움·핀 필터를 이 탭에도 맞춘다(오래된 기록으로 덮어쓰거나 내보내지 않게). 알림은 띄우지 않는다
   if (e.storageArea !== localStorage) return;
-  const keys = [['pins', pins], ['learned', learned]].filter(([k]) => e.key === null || e.key === SITE.storeKey + '.' + k); if (!keys.length) return;
+  const keys = [['pins', pins], ['learned', learned]].filter(([k]) => e.key === null || e.key === SITE.storeKey + '.' + k), flt = e.key === null || e.key === PIN_KEY;
+  if (!keys.length && !flt) return;
   keys.forEach(([k, set]) => { const n = store.get(k); set.clear(); n.forEach(x => set.add(x)); });
-  syncRecords(); recSlots();
+  const was = pinOnly; if (flt) pinOnly = pinOnlyRead();
+  syncRecords({view: pinOnly !== was || (pinOnly && keys.some(([k]) => k === 'pins'))}); recSlots();
   const n = $('#rec-rep-note'); if (n) n.textContent = REC_TEXT.replaceNote(pins.size, learned.size);    // 확인 단계의 "지워집니다" 개수도 맞춘다
 });
 
@@ -9890,8 +9897,13 @@ document.addEventListener('click', e => {
   else if (b.dataset.copy) copy(b.dataset.copy);
   else if ('cp' in b.dataset) copyName(b, e.detail === 0);    // detail 0 = 키보드(Enter·Space)로 누름
   else if ('play' in b.dataset) playToggle(b);
-  else if (b.dataset.pin) { const id = b.dataset.pin, on = !pins.has(id); on ? pins.add(id) : pins.delete(id); store.set('pins', pins);
-    document.querySelectorAll(`[data-pin="${id}"]`).forEach(x => x.setAttribute('aria-pressed', on)); renderNavKeep(); toast(on ? COPY_TEXT.pinOn : COPY_TEXT.pinOff, {kind: on ? 'ok' : 'unpin'}); }
+  else if (b.dataset.pinonly) { const on = b.dataset.pinonly === 'toggle' && !pinOnly, chip = b.classList.contains('pin-only'), cover = navCovers();
+    if (!setPinOnly(on)) toast(PIN_TEXT.saveFail, {kind: 'fail'});
+    route();
+    (chip ? $(cover ? '.menu-btn' : '.pin-only') : $('#main')).focus({preventScroll: true});    // 서랍이 덮고 있었으면 route가 닫으므로 메뉴 버튼으로, 사라진 필터 끄기 버튼은 본문으로
+    pinSay(on ? PIN_TEXT.srOn(pinsIn(TERMS)) : PIN_TEXT.srOff); }
+  else if (b.dataset.pin) { const id = b.dataset.pin, on = pinFlip(id);
+    document.querySelectorAll(`[data-pin="${id}"]`).forEach(x => x.setAttribute('aria-pressed', on)); renderNavKeep(); secCountsKeep(); toast(on ? COPY_TEXT.pinOn : COPY_TEXT.pinOff, {kind: on ? 'ok' : 'unpin'}); }
   else if (b.dataset.learn) { const id = b.dataset.learn, on = !learned.has(id); on ? learned.add(id) : learned.delete(id); store.set('learned', learned);
     document.querySelectorAll(`[data-learn="${id}"]`).forEach(x => { x.setAttribute('aria-pressed', on); x.closest('.plate').classList.toggle('learned', on); }); renderNavKeep(); }
   else if (b.dataset.g) { keyState.g = keyState.g === b.dataset.g ? null : b.dataset.g; keyState.q = null; renderKey(); }
@@ -9908,6 +9920,10 @@ document.addEventListener('focusin', e => {    // 키보드 초점이 열린 메
 function navKeepCur(){ const h = hashParts(), t = h[0]==='t' && byId.get(h[1]), c = h[0]==='c' && catById.get(h[1]);
   return h[0]==='c' ? {c:h[1], s: c ? pickSec(c, h[2] || shownSec).id : undefined} : t ? {c:t.c, s:t.s} : h[0]==='pins' ? {pins:1} : {}; }
 function renderNavKeep(){ renderNav(navKeepCur()); }
+function secCountsKeep(){ document.querySelectorAll('#view .secs .sec').forEach(a => {    // 하위항목 줄 숫자만 고친다(본문 카드는 그대로 두어 남긴 카드를 지킨다)
+  const [, , cid, sid] = a.getAttribute('href').split('/'), s = catById.get(cid)?.secs.find(x => x.id === sid); if (!s) return;
+  const k = secCnt(s); a.querySelector('small').textContent = k.txt; a.classList.toggle('zero', k.zero); }); }
+function pinSay(msg){ const m = $('#pin-sr'); m.textContent = ''; cancelAnimationFrame(pinSay.h); pinSay.h = requestAnimationFrame(() => { m.textContent = msg; }); }    // 같은 안내도 다시 읽도록 비운 뒤 다음 프레임에 쓴다
 function renderKey(){ const q = $('#q') ? $('#q').value : ''; $('#keyband').innerHTML = keyBand(); $('#q').value = q; }
 document.addEventListener('input', e => {
   if (e.target.id !== 'q') return; clearTimeout(qt);
