@@ -4457,7 +4457,7 @@ const ICON = {
   copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
   play:'<path d="M7 5l12 7-12 7z"/>', pause:'<path d="M8 5v14M16 5v14"/>', replay:'<path d="M4 12a8 8 0 1 0 3-6.3"/><path d="M4 4v5h5"/>',
   home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', key:'<path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l3 3-3 3"/>',
-  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', swap:'<path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/>', check:'<path d="M5 12l5 5L20 7"/>', ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>', swap:'<path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/>', check:'<path d="M5 12l5 5L20 7"/>', chev:'<path d="M9 6l6 6-6 6"/>', ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',
   alert:'<path d="M12 7v6"/><path d="M12 17h.01"/>'    // 원은 토스트 CSS 배경이 그린다
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
@@ -9460,7 +9460,7 @@ const visual = t => {
     h = `<div class="flow">${v.flow.map((n, i) => (i ? `<div class="edge"><span>${esc((v.e||[])[i-1]||'')}</span><div class="ln"></div><span>→</span></div>` : '') +
       `<div class="node${(v.hl||[]).includes(i) ? ' hl' : ''}">${esc(n)}</div>`).join('')}</div>`; m = 1;
   } else if (v && v.stack) h = `<div class="stack">${v.stack.map((n,i) => `<div class="${(v.hl||[]).includes(i)?'hl':''}">${esc(n)}</div>`).join('')}</div>`;
-  else if (v && v.tbl) h = `<table class="tbl"><tr>${v.tbl[0].map(x => `<th>${esc(x)}</th>`).join('')}</tr>${v.tbl.slice(1).map((r,i) => `<tr class="${(v.hl||[]).includes(i)?'hl':''}">${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+  else if (v && v.tbl) h = tblHtml(v.tbl, {hl: v.hl});
   else if (v && v.code) h = `<div class="codebox">${esc(v.code).replace(/\/\/[^\n]*|#[^\n]*/g, s => `<span class="c">${s}</span>`)}</div>`;
   else if (v && v.tree) h = `<div class="tree">${v.tree.map((l,i) => (v.hl||[]).includes(i) ? `<span class="hl">${esc(l)}</span>` : esc(l)).join('\n')}</div>`;
   else if (v && v.page) h = `<div class="page">${[['hd','헤더'],['nv','내비게이션'],['hr','히어로'],['mn','본문'],['sd','사이드바'],['ft','푸터']].map(([a,n]) => `<div style="grid-area:${a}" class="${v.page===a?'hl':''}">${n}</div>`).join('')}</div>`;
@@ -9473,11 +9473,17 @@ const visual = t => {
   return {h, lab, m, cap, init};
 };
 /* ---------- render pieces ---------- */
+const tblHtml = (rows, {hl = [], cell = esc, head = false} = {}) => `<table class="tbl"><tr>${rows[0].map(x => `<th${head ? ' scope="col"' : ''}>${cell(x)}</th>`).join('')}</tr>${rows.slice(1).map((r, i) =>
+  `<tr${head ? '' : ` class="${hl.includes(i) ? 'hl' : ''}"`}>${r.map((x, j) => head && !j ? `<th scope="row">${cell(x)}</th>` : `<td>${cell(x)}</td>`).join('')}</tr>`).join('')}</table>`;
+const xdText = xd => [].concat(xd || []).flatMap(it => typeof it === 'string' ? [it] : it.li || it.tbl.flat()).join('\n');
+const moreHtml = t => t.xd ? `<details class="more"><summary>${ic('chev')}<span>자세히 보기 · ${esc(t.xs)}</span></summary><div class="more-body">${[].concat(t.xd).map(it =>
+  typeof it === 'string' ? `<p>${fmt(it)}</p>` : it.li ? `<ul>${it.li.map(s => `<li>${fmt(s)}</li>`).join('')}</ul>` :
+  `<div class="more-tbl" role="region" tabindex="0" aria-label="${esc(t.en)} 비교표">${tblHtml(it.tbl, {cell: fmt, head: true})}</div>`).join('')}</div></details>` : '';
 const lvl = n => `<span class="lvl" aria-label="난이도 ${['쉬움','보통','어려움'][n-1]}">${[1,2,3].map(i => `<i class="${i<=n?'on':''}"></i>`).join('')}</span> ${['쉬움','보통','어려움'][n-1]}`;
 const plate = t => {
   const c = catById.get(t.c), s = c.secs.find(x => x.id === t.s);
   const rows = [['정의', t.d], t.x && ['헷갈림', t.x], t.j && ['현업 은어', t.j], t.ps && ['Windows PowerShell', t.ps]].filter(Boolean)
-    .map(([k, v]) => `<div class="row"><b>${k}</b><span>${fmt(v)}</span></div>`).join('');
+    .map(([k, v]) => `<div class="row"><b>${k}</b><span>${fmt(v)}</span></div>${k === '헷갈림' ? moreHtml(t) : ''}`).join('');
   const says = [].concat(t.p || []).map(p => `<div class="say"><p><span class="say-lab">말하기 예문</span>${fmt(p)}</p><button class="copy" data-copy="${esc(p.replace(/`/g,''))}">${ic('copy')}복사</button></div>`).join('');
   const rel = (t.r || []).map(n => { const r = find(n, t.c); return r ? `<a href="#/t/${r.id}">${esc(r.en)}</a>` : `<span>${esc(n)}</span>`; }).join('');
   const src = t.o ? (t.u ? `<a class="tag" href="${esc(t.u)}" target="_blank" rel="noopener">공식 문서 ${ic('ext')}</a>` : `<span class="tag">공식</span>`) : `<span class="tag prac">실무</span>`;
@@ -9602,7 +9608,7 @@ function search(q){
     if (f.j.includes(s)) return 4;
     if (f.txt.includes(s)) return 5; return 9; };
   const score = t => { let f = searchCache.get(t);
-    if (!f) searchCache.set(t, f = {t, en: norm(t.en), ko: norm(t.ko), j: [t.j, ...(t.sy||[])].map(norm).join('\n'), txt: [t.d, t.x, ...[].concat(t.p||[])].map(norm).join('\n')});    // 항목 경계를 넘는 일치 막기
+    if (!f) searchCache.set(t, f = {t, en: norm(t.en), ko: norm(t.ko), j: [t.j, ...(t.sy||[])].map(norm).join('\n'), txt: [t.d, t.x, ...[].concat(t.p||[]), ...xdText(t.xd).split('\n'), t.xs].map(norm).join('\n')});    // 항목 경계를 넘는 일치 막기
     const whole = tier(f, n, sets[0]); let words = multi ? 1 : 9;
     for (let i = 0; multi && i < toks.length && words < 9; i++) words = Math.max(words, tier(f, toks[i], sets[i + 1]));    // 한 단어라도 9면 멈춘다
     return Math.min(whole, words); };    // 9면 결과에서 뺀다
