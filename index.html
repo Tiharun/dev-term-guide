@@ -52,11 +52,22 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .navlinks a:hover{border-color:var(--ink);color:var(--ink)}
 .navlinks a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 .navlinks svg.i{width:15px;height:15px}
+.pin-only{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;margin:-12px 0 16px;padding:4px 8px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--plate);color:var(--muted);font-size:13px;font-weight:700;text-align:left}    /* 필터 칩(S2 ③ 스위치 모양) */
+.pin-only svg.i{width:15px;height:15px}
+.pin-only::after{content:'';margin-left:auto;flex:none;width:28px;height:16px;border-radius:999px;
+  background:radial-gradient(circle,var(--plate) 5px,transparent 5.5px) 0 50%/16px 16px no-repeat var(--soft);transition:background-color .2s var(--ease),background-position .2s var(--ease)}
+.pin-only[aria-pressed=true]{color:var(--ink)}
+.pin-only[aria-pressed=true]::after{background-color:var(--ink);background-position:12px 50%}
+@media (hover:hover){.pin-only:hover{border-color:var(--ink);color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.pin-only::after{transition:none}}
 .cat{display:flex;align-items:baseline;gap:10px;padding:8px 8px;border-radius:7px;text-decoration:none;font-size:14.5px;
   border-bottom:1px dotted var(--rule)}
 .cat .no{width:22px;flex:none;color:var(--moss);font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums}
 .cat .cnt{margin-left:auto;font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
 .cat:hover{background:var(--fig)}
+.cat.zero,.cat.zero .no{color:var(--soft)}
+.cat.zero:not([aria-current]):hover,.cat.zero:not([aria-current]):hover .no{color:var(--muted)}    /* hover 면(fig) 위에서는 soft가 4.5:1 미만 */
 .cat[aria-current]{color:var(--mark-text);font-weight:800}
 .cat[aria-current] .no{color:var(--mark-text)}
 .subs{padding:4px 0 8px 40px}
@@ -103,7 +114,7 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
 .sec:focus-visible{outline-offset:-2px}
 .sec{text-decoration:none;font-size:14.5px;color:var(--muted);padding:9px 10px 10px;white-space:nowrap;flex:none;border-radius:9px 9px 0 0;
   border:1px solid transparent;border-bottom:0;display:flex;gap:7px;align-items:baseline}
-.sec small{font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.sec small{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sec:hover{color:var(--ink);background:var(--fig)}
 .sec[aria-current]{background:var(--plate);color:var(--ink);font-weight:800;border-color:var(--rule);
   box-shadow:inset 0 3px 0 var(--mark)}
@@ -198,7 +209,9 @@ a.tag:hover{background:var(--ink);color:#fff}
 .vol-row:hover{background:var(--plate)}
 .vol-row .no{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--moss);font-variant-numeric:tabular-nums}
 .vol-row .nm{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
-.vol-row .ct{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.vol-row .ct{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vol-row.zero .no,.vol-row.zero .nm{color:var(--muted)}
+.cat.zero .cnt,.sec.zero small,.vol-row.zero .ct{border:1px dashed var(--steel);border-radius:999px;padding:0 6px;color:var(--muted)}    /* 핀 0개 줄: 숫자에 "없음" 점선 */
 .vol-row .ds{grid-column:2/4;font-size:13.5px;color:var(--muted);line-height:1.5}
 .h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.015em;margin:44px 0 4px}
 .h2+p{color:var(--muted);font-size:14.5px}
@@ -207,6 +220,9 @@ a.tag:hover{background:var(--ink);color:#fff}
 .howto b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .empty{background:var(--plate);border:1px dashed var(--steel);border-radius:12px;padding:34px;text-align:center;color:var(--muted);margin-top:20px}
 .empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:20px;margin-bottom:6px}
+.empty-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin-top:14px}
+.empty-acts button{min-height:32px;padding:4px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--plate);color:var(--muted);font-size:13px;font-weight:700}
+@media (hover:hover){.empty-acts button:hover{border-color:var(--ink);color:var(--ink)}}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);
   background:var(--ink);color:#fff;padding:10px 16px 10px 10px;border-radius:21px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;animation:tst-in .25s var(--ease)}    /* 나타날 때만 떠오르고, 사라질 때는 투명도만(위치가 튀지 않게) */
@@ -1826,6 +1842,7 @@ a.tag:hover{background:var(--ink);color:#fff}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <p id="cp-hint" class="sr"></p>
+<p id="pin-sr" class="sr" role="status"></p>
 <dialog id="rec" class="rec" aria-labelledby="rec-title"><div class="rec-box"><div class="rec-head"><h2 id="rec-title"></h2><button type="button" class="rec-x" data-rec="close"></button></div><div id="rec-body"></div><p id="rec-msg" class="rec-msg" role="status" aria-live="polite"></p><p id="rec-sr" class="sr" aria-live="polite"></p><input type="file" id="rec-file" accept=".json,application/json" hidden></div></dialog>
 
 <!-- 사이트 설정: 이름·문구는 여기서만 바꾸면 된다 -->
@@ -4517,6 +4534,12 @@ const COPY_TEXT = {
   copied: "'{s}'{j} 복사했습니다", sayCopied: '예문을 복사했습니다', pinOn: '핀을 꽂았습니다', pinOff: '핀을 뺐습니다',
   fail: '복사하지 못했습니다. 직접 선택해 복사해 주세요.', hint: '누르면 복사됩니다'
 };
+/* 핀 필터 문구(설계서 2026-12-06 §6.1). 빈 상태는 해요체, 알림·읽기 프로그램 안내는 합니다체 */
+const PIN_TEXT = {
+  chip: '핀 꽂은 것만 보기', cnt: n => `핀 ${n}`, saveFail: '핀 필터 상태를 저장하지 못했습니다. 이 창에서만 유지됩니다.',
+  allHead: '아직 핀이 없어요', allBody: '도판 오른쪽 위 핀 버튼을 누르면 여기 모여요.', secHead: '이 하위항목에는 핀 꽂은 용어가 없어요', off: '핀 필터 끄기',
+  srOn: n => `핀 꽂은 용어 ${n}개만 보입니다.`, srOff: '모든 용어가 보입니다.'
+};
 const objJosa = word => { const c = String(word).slice(-1).charCodeAt(0);    // 한글로 끝나면 받침 따라 을/를, 영문·숫자·괄호·따옴표면 붙이지 않는다
   return c >= 0xAC00 && c <= 0xD7A3 ? ((c - 0xAC00) % 28 ? '을' : '를') : ''; };
 const nameParts = ko => ko.split(/\s+·\s+/).map(s => s.trim()).filter(Boolean);    // 띄어 쓴 " · "에서만 나눈다. 붙여 쓴 "·"는 조각 안에 둔다
@@ -4540,6 +4563,20 @@ const applyRec = (set, ids, mode) => {    // 합치기는 새로 더한 수, 바
 const pins = store.get('pins'), learned = store.get('learned');
 const migrateIds = (set, map) => { let ch = false; [...set].forEach(id => { if (Object.hasOwn(map, id)) { set.delete(id); set.add(map[id]); ch = true; } }); return ch; };
 [['pins', pins], ['learned', learned]].forEach(([k, set]) => { if (migrateIds(set, MOVED)) store.set(k, set); });
+/* 핀 필터 */
+const PIN_KEY = SITE.storeKey + '.pinOnly';
+const pinOnlyRead = () => { try { return localStorage.getItem(PIN_KEY) === '1'; } catch(e){ return false; } };    // 정책으로 막힌 저장소는 읽기에서도 예외를 던진다
+const pinOnlyWrite = on => { try { on ? localStorage.setItem(PIN_KEY, '1') : localStorage.removeItem(PIN_KEY); return true; } catch(e){ return false; } };
+let pinOnly = pinOnlyRead(), shownSec = null;    // shownSec: 지금 본문에 그린 하위항목(주소에 하위항목이 없을 때 옆 메뉴가 같은 것을 가리키게)
+const pinGhost = new Set();    // 켠 채 핀을 뺀 카드. 화면을 옮길 때 비운다
+const setPinOnly = on => { pinOnly = on; pinGhost.clear(); return pinOnlyWrite(on); };
+const pinsIn = list => list.filter(t => pins.has(t.id)).length;
+const catPins = c => pinsIn(TERMS.filter(t => t.c === c.id));
+const visibleTerms = (s, t) => pinOnly ? s.terms.filter(x => pins.has(x.id) || pinGhost.has(x.id) || x.id === t?.id) : s.terms;
+const pickSec = (c, sid) => c.secs.find(x => x.id === sid) || (pinOnly && c.secs.find(x => pinsIn(x.terms))) || c.secs[0];
+const pinFlip = id => { const on = !pins.has(id); on ? pins.add(id) : pins.delete(id); store.set('pins', pins);    // 핀 꽂기·빼기. 필터를 켠 채 빼면 이 화면에서는 남긴다
+  if (pinOnly) on ? pinGhost.delete(id) : pinGhost.add(id); return on; };
+const secCnt = s => { if (!pinOnly) return {txt: String(s.terms.length), zero: false}; const n = pinsIn(s.terms); return {txt: PIN_TEXT.cnt(n), zero: !n}; };
 
 /* ---------- visuals ---------- */
 const L = (x, y, lx, ly, t) => ({x, y, lx, ly, t});
@@ -9578,13 +9615,16 @@ function keyBand(){
     ${sym && sym.g === keyState.g ? `<span class="arr" aria-hidden="true">→</span><div class="col"><span class="step-lab"><b>3</b>이 용어를 보세요</span><div class="chips">${sym.t.map(n => { const r = find(n); return r ? `<a class="chip term" href="#/t/${r.id}">${esc(r.en)} · ${esc(r.ko.split('·')[0].trim())}</a>` : ''; }).join('')}</div></div>` : ''}
     </div></section>`;
 }
-function renderNav(cur){
+function navHtml(cur){
   const learnedIn = c => TERMS.filter(t => t.c === c.id && learned.has(t.id)).length;
-  $('#nav').innerHTML = `<a class="brand" href="#/">${esc(SITE.name)}</a><div class="vol">도감 · ${CATS.length}권 ${TERMS.length}종</div>
-    <div class="navlinks"><a href="#/" ${!cur.c && !cur.pins ? 'aria-current="page"' : ''}>${ic('home')}처음</a><a href="#/pins" ${cur.pins ? 'aria-current="page"' : ''}>${ic('pin')}핀 ${pins.size}</a></div>
-    ${CATS.map(c => `<a class="cat" href="#/c/${c.id}" ${cur.c === c.id ? 'aria-current="page"' : ''}><span class="no">${String(c.no).padStart(2,'0')}</span>${esc(c.name)}<span class="cnt"><span class="sr">외움 </span>${learnedIn(c)}/${c.count}</span></a>
-      ${cur.c === c.id ? `<div class="subs">${c.secs.map(s => `<a href="#/c/${c.id}/${s.id}" ${cur.s === s.id ? 'aria-current="page"' : ''}>${esc(s.name)}</a>`).join('')}</div>` : ''}`).join('')}`;
+  return `<a class="brand" href="#/">${esc(SITE.name)}</a><div class="vol">도감 · ${CATS.length}권 ${TERMS.length}종</div>
+    <div class="navlinks"><a href="#/" ${!cur.c && !cur.pins ? 'aria-current="page"' : ''}>${ic('home')}처음</a><a href="#/pins" ${cur.pins ? 'aria-current="page"' : ''}>${ic('pin')}${PIN_TEXT.cnt(pins.size)}</a></div>
+    <button type="button" class="pin-only" data-pinonly="toggle" aria-pressed="${pinOnly}">${ic(pinOnly ? 'check' : 'pin')}${esc(PIN_TEXT.chip)}</button>
+    ${CATS.map(c => { const n = pinOnly && catPins(c);
+      return `<a class="cat${pinOnly && !n ? ' zero' : ''}" href="#/c/${c.id}" ${cur.c === c.id ? 'aria-current="page"' : ''}><span class="no">${String(c.no).padStart(2,'0')}</span>${esc(c.name)}<span class="cnt">${pinOnly ? PIN_TEXT.cnt(n) : `<span class="sr">외움 </span>${learnedIn(c)}/${c.count}`}</span></a>
+      ${cur.c === c.id ? `<div class="subs">${c.secs.map(s => `<a href="#/c/${c.id}/${s.id}" ${cur.s === s.id ? 'aria-current="page"' : ''}>${esc(s.name)}</a>`).join('')}</div>` : ''}`; }).join('')}`;
 }
+function renderNav(cur){ $('#nav').innerHTML = navHtml(cur); }
 function viewHome(){
   return `<h1 class="title" style="margin-top:34px">${esc(SITE.name)}</h1>
     <p class="lead">${esc(SITE.tagline)}. 용어마다 움직이는 그림과, Claude에게 그대로 보낼 수 있는 말하기 예문이 있어요.</p>
@@ -9592,14 +9632,22 @@ function viewHome(){
       <div><b>그림으로 이해하기</b>도판마다 실제로 움직이는 예시가 있어요. 멈춤·재생 버튼으로 다시 볼 수 있어요.</div>
       <div><b>예문 복사해 지시하기</b>말하기 예문을 복사해 Claude에게 붙여 넣으세요. 핀과 외움 도장으로 정리할 수 있어요.</div></div>
     <h2 class="h2">${CATS.length}권의 도감</h2><p>분야를 골라 들어가면 기본부터 심화까지 차례로 볼 수 있어요.</p>
-    <div class="shelf">${CATS.map(c => `<a class="vol-row" href="#/c/${c.id}"><span class="no">${String(c.no).padStart(2,'0')}</span><span class="nm">${esc(c.name)}</span><span class="ct">${c.count}종</span><span class="ds">${esc(c.desc)}</span></a>`).join('')}</div>`;
+    <div class="shelf">${CATS.map(c => { const n = pinOnly && catPins(c);
+      return `<a class="vol-row${pinOnly && !n ? ' zero' : ''}" href="#/c/${c.id}"><span class="no">${String(c.no).padStart(2,'0')}</span><span class="nm">${esc(c.name)}</span><span class="ct">${pinOnly ? PIN_TEXT.cnt(n) : c.count + '종'}</span><span class="ds">${esc(c.desc)}</span></a>`; }).join('')}</div>`;
 }
 function viewSection(c, s, t){
+  const list = visibleTerms(s, t);
   return `<nav class="crumb" aria-label="현재 위치"><a href="#/">처음</a><span>›</span><a href="#/c/${c.id}">${String(c.no).padStart(2,'0')} ${esc(c.name)}</a><span>›</span>${esc(s.name)}${t ? `<span>›</span>도판 ${t.no}` : ''}</nav>
     <h1 class="title">${esc(c.name)}</h1><p class="lead">${esc(c.desc)}</p>
-    <nav class="secs" aria-label="하위항목">${c.secs.map(x => `<a class="sec" href="#/c/${c.id}/${x.id}" ${x.id === s.id ? 'aria-current="page"' : ''}>${esc(x.name)}<small>${x.terms.length}</small></a>`).join('')}</nav>
+    <nav class="secs" aria-label="하위항목">${c.secs.map(x => { const k = secCnt(x); return `<a class="sec${k.zero ? ' zero' : ''}" href="#/c/${c.id}/${x.id}" ${x.id === s.id ? 'aria-current="page"' : ''}>${esc(x.name)}<small>${k.txt}</small></a>`; }).join('')}</nav>
     <h2 class="sec-intro"><span class="sr">${esc(s.name)} — </span>${esc(s.desc)}</h2>
-    <div class="plates">${s.terms.length ? s.terms.map(plate).join('') : '<div class="empty"><b>아직 용어가 없어요</b>곧 채워질 예정이에요.</div>'}</div>`;
+    <div class="plates">${list.length ? list.map(plate).join('') : pinOnly ? pinEmpty(c) : '<div class="empty"><b>아직 용어가 없어요</b>곧 채워질 예정이에요.</div>'}</div>`;
+}
+function pinEmpty(c){    // 핀 필터를 켰는데 보일 카드가 없을 때: 핀 있는 하위항목(지금 카테고리 먼저, 최대 3개)과 필터 끄기
+  const off = `<button type="button" data-pinonly="off">${esc(PIN_TEXT.off)}</button>`;
+  if (!pinsIn(TERMS)) return `<div class="empty"><b>${esc(PIN_TEXT.allHead)}</b>${esc(PIN_TEXT.allBody)}<div class="empty-acts">${off}</div></div>`;
+  const near = [c, ...CATS.filter(x => x !== c)].flatMap(x => x.secs.filter(s => pinsIn(s.terms)).map(s => [x, s])).slice(0, 3);
+  return `<div class="empty"><b>${esc(PIN_TEXT.secHead)}</b><div class="empty-acts">${near.map(([x, s]) => `<a href="#/c/${x.id}/${s.id}">${x === c ? '' : esc(x.name) + ' › '}${esc(s.name)}</a>`).join('')}${off}</div></div>`;
 }
 function viewList(title, lead, list, emptyMsg, tool = ''){    // tool: 제목 줄 오른쪽 끝에 붙는 버튼
   const h1 = `<h1 class="title"${tool ? '' : ' style="margin-top:34px"'}>${esc(title)}</h1>`;
@@ -9637,7 +9685,7 @@ function showSearch(q){
 function observe(){ document.querySelectorAll('#view .fig').forEach(f => io.observe(f)); }
 
 let qt;    // 검색 입력 지연 타이머
-const viewPins = () => viewList('핀 꽂은 용어', '핀을 꽂아 둔 용어만 모아 봤어요. 자주 쓰는 말을 여기 두세요.', TERMS.filter(t => pins.has(t.id)), '<b>아직 핀이 없어요</b>도판 오른쪽 위 핀 버튼을 누르면 여기 모여요.', `<button class="act rec-open" data-rec="open" title="${REC_TEXT.iconLabel}" aria-label="${REC_TEXT.iconLabel}">${ic('swap')}</button>`);
+const viewPins = () => viewList('핀 꽂은 용어', '핀을 꽂아 둔 용어만 모아 봤어요. 자주 쓰는 말을 여기 두세요.', TERMS.filter(t => pins.has(t.id)), `<b>${esc(PIN_TEXT.allHead)}</b>${esc(PIN_TEXT.allBody)}`, `<button class="act rec-open" data-rec="open" title="${REC_TEXT.iconLabel}" aria-label="${REC_TEXT.iconLabel}">${ic('swap')}</button>`);
 const hashParts = () => location.hash.slice(2).split('/').map(s => { try { return decodeURIComponent(s); } catch { return s; } });    // 나눈 뒤 풀어야 검색어 속 '/'가 살아남고, 잘못된 주소(%)에도 오류가 없다
 const SEC_PAD = 16, SEC_EDGE = 1;    // 고른 하위항목을 줄 안으로 밀 때 여유 px · 이만큼 못 미치게 넘친 것은 보이는 것으로 본다(소수 px 떨림 막기)
 const secReveal = (bar, item, pad = SEC_PAD) => {    // 고른 항목이 줄 안에 다 보이게 줄을 밀 px(음수는 왼쪽). 0이면 그대로
@@ -9661,9 +9709,10 @@ function route(){
   const refocus = focusKeep();
   const h = hashParts();
   if (h[0] === 't' && Object.hasOwn(MOVED, h[1])) { location.replace('#/t/' + MOVED[h[1]]); return; }
+  pinGhost.clear();
   let cur = {}, html = '';
   if (h[0] === 'c' && catById.has(h[1])) {
-    const c = catById.get(h[1]), s = c.secs.find(x => x.id === h[2]) || c.secs[0]; cur = {c: c.id, s: s.id}; html = viewSection(c, s);
+    const c = catById.get(h[1]), s = pickSec(c, h[2]); shownSec = s.id; cur = {c: c.id, s: s.id}; html = viewSection(c, s);
   } else if (h[0] === 't' && byId.has(h[1])) {
     const t = byId.get(h[1]), c = catById.get(t.c); cur = {c: c.id, s: t.s, t: t.id}; html = viewSection(c, c.secs.find(x => x.id === t.s), t);
   } else if (h[0] === 'pins') {
@@ -9830,17 +9879,21 @@ const recOut = e => { const r = recEl.getBoundingClientRect(); return e.clientX 
 recEl.addEventListener('pointerdown', e => { recDown = e.target === recEl && recOut(e); });
 recEl.addEventListener('click', e => { if (recDown && e.target === recEl && recOut(e)) closeRec(); recDown = false; });    // 바깥(배경)에서 눌러 바깥에서 뗄 때만 닫는다(테두리·스크롤 막대는 창 안)
 document.addEventListener('animationend', e => { if (e.animationName === 'rec-bump') e.target.classList.remove('bump'); });
-function syncRecords(){    // 핀·외움 기록이 통째로 바뀐 뒤 화면을 맞춘다(다른 탭 변경, 불러오기)
+function redrawView(){ const y = scrollY; route(); $('#view .flash')?.classList.remove('flash'); scrollTo(0, y); }    // 같은 주소를 다시 그린다(스크롤 그대로, 카드 반짝임 없이)
+function syncRecords({view = pinOnly} = {}){    // 핀·외움 기록이 통째로 바뀐 뒤 화면을 맞춘다(다른 탭 변경, 불러오기). 핀 필터가 켜져 있으면 보이는 카드도 바뀌므로 본문을 다시 그린다
   document.querySelectorAll('[data-pin]').forEach(b => b.setAttribute('aria-pressed', pins.has(b.dataset.pin)));
   document.querySelectorAll('[data-learn]').forEach(b => { const on = learned.has(b.dataset.learn); b.setAttribute('aria-pressed', on); b.closest('.plate')?.classList.toggle('learned', on); });
   if (hashParts()[0] === 'pins') { const y = scrollY; $('#view').innerHTML = viewPins(); observe(); scrollTo(0, y); }    // 목록만 다시 그려 스크롤·목차를 그대로 둔다(창이 열려 있으면 닫힐 때 초점은 새 아이콘으로)
+  else if (view && ['', 'c', 't'].includes(hashParts()[0])) redrawView();
   renderNavKeep();
 }
-addEventListener('storage', e => {    // 다른 탭에서 바꾼 핀·외움을 이 탭에도 맞춘다(오래된 기록으로 덮어쓰거나 내보내지 않게)
+addEventListener('storage', e => {    // 다른 탭에서 바꾼 핀·외움·핀 필터를 이 탭에도 맞춘다(오래된 기록으로 덮어쓰거나 내보내지 않게). 알림은 띄우지 않는다
   if (e.storageArea !== localStorage) return;
-  const keys = [['pins', pins], ['learned', learned]].filter(([k]) => e.key === null || e.key === SITE.storeKey + '.' + k); if (!keys.length) return;
+  const keys = [['pins', pins], ['learned', learned]].filter(([k]) => e.key === null || e.key === SITE.storeKey + '.' + k), flt = e.key === null || e.key === PIN_KEY;
+  if (!keys.length && !flt) return;
   keys.forEach(([k, set]) => { const n = store.get(k); set.clear(); n.forEach(x => set.add(x)); });
-  syncRecords(); recSlots();
+  const was = pinOnly; if (flt) pinOnly = pinOnlyRead();
+  syncRecords({view: pinOnly !== was || (pinOnly && keys.some(([k]) => k === 'pins'))}); recSlots();
   const n = $('#rec-rep-note'); if (n) n.textContent = REC_TEXT.replaceNote(pins.size, learned.size);    // 확인 단계의 "지워집니다" 개수도 맞춘다
 });
 
@@ -9860,8 +9913,13 @@ document.addEventListener('click', e => {
   else if (b.dataset.copy) copy(b.dataset.copy);
   else if ('cp' in b.dataset) copyName(b, e.detail === 0);    // detail 0 = 키보드(Enter·Space)로 누름
   else if ('play' in b.dataset) playToggle(b);
-  else if (b.dataset.pin) { const id = b.dataset.pin, on = !pins.has(id); on ? pins.add(id) : pins.delete(id); store.set('pins', pins);
-    document.querySelectorAll(`[data-pin="${id}"]`).forEach(x => x.setAttribute('aria-pressed', on)); renderNavKeep(); toast(on ? COPY_TEXT.pinOn : COPY_TEXT.pinOff, {kind: on ? 'ok' : 'unpin'}); }
+  else if (b.dataset.pinonly) { const on = b.dataset.pinonly === 'toggle' && !pinOnly, chip = b.classList.contains('pin-only'), cover = navCovers();
+    if (!setPinOnly(on)) toast(PIN_TEXT.saveFail, {kind: 'fail'});
+    route();
+    (chip ? $(cover ? '.menu-btn' : '.pin-only') : $('#main')).focus({preventScroll: true});    // 서랍이 덮고 있었으면 route가 닫으므로 메뉴 버튼으로, 사라진 필터 끄기 버튼은 본문으로
+    pinSay(on ? PIN_TEXT.srOn(pinsIn(TERMS)) : PIN_TEXT.srOff); }
+  else if (b.dataset.pin) { const id = b.dataset.pin, on = pinFlip(id);
+    document.querySelectorAll(`[data-pin="${id}"]`).forEach(x => x.setAttribute('aria-pressed', on)); renderNavKeep(); secCountsKeep(); toast(on ? COPY_TEXT.pinOn : COPY_TEXT.pinOff, {kind: on ? 'ok' : 'unpin'}); }
   else if (b.dataset.learn) { const id = b.dataset.learn, on = !learned.has(id); on ? learned.add(id) : learned.delete(id); store.set('learned', learned);
     document.querySelectorAll(`[data-learn="${id}"]`).forEach(x => { x.setAttribute('aria-pressed', on); x.closest('.plate').classList.toggle('learned', on); }); renderNavKeep(); }
   else if (b.dataset.g) { keyState.g = keyState.g === b.dataset.g ? null : b.dataset.g; keyState.q = null; renderKey(); }
@@ -9875,8 +9933,13 @@ document.addEventListener('click', e => {    // 좁은 화면에서 열린 메�
   e.preventDefault(); e.stopPropagation(); }, true);
 document.addEventListener('focusin', e => {    // 키보드 초점이 열린 메뉴 밖으로 나가면 닫는다(덮인 곳에 초점이 숨지 않게). 마우스 누름은 위 click이 맡는다
   if (navCovers() && !e.target.closest('#nav, .menu-btn') && e.target.matches(':focus-visible')) closeNav(); });
-function renderNavKeep(){ const h = hashParts(); const t = h[0]==='t' && byId.get(h[1]);
-  renderNav(h[0]==='c' ? {c:h[1], s:h[2] || (catById.get(h[1])||{secs:[{}]}).secs[0].id} : t ? {c:t.c, s:t.s} : h[0]==='pins' ? {pins:1} : {}); }
+function navKeepCur(){ const h = hashParts(), t = h[0]==='t' && byId.get(h[1]), c = h[0]==='c' && catById.get(h[1]);
+  return h[0]==='c' ? {c:h[1], s: c ? pickSec(c, h[2] || shownSec).id : undefined} : t ? {c:t.c, s:t.s} : h[0]==='pins' ? {pins:1} : {}; }
+function renderNavKeep(){ renderNav(navKeepCur()); }
+function secCountsKeep(){ document.querySelectorAll('#view .secs .sec').forEach(a => {    // 하위항목 줄 숫자만 고친다(본문 카드는 그대로 두어 남긴 카드를 지킨다)
+  const [, , cid, sid] = a.getAttribute('href').split('/'), s = catById.get(cid)?.secs.find(x => x.id === sid); if (!s) return;
+  const k = secCnt(s); a.querySelector('small').textContent = k.txt; a.classList.toggle('zero', k.zero); }); }
+function pinSay(msg){ const m = $('#pin-sr'); m.textContent = ''; cancelAnimationFrame(pinSay.h); pinSay.h = requestAnimationFrame(() => { m.textContent = msg; }); }    // 같은 안내도 다시 읽도록 비운 뒤 다음 프레임에 쓴다
 function renderKey(){ const q = $('#q') ? $('#q').value : ''; $('#keyband').innerHTML = keyBand(); $('#q').value = q; }
 document.addEventListener('input', e => {
   if (e.target.id !== 'q') return; clearTimeout(qt);
