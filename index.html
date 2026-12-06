@@ -142,6 +142,7 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
   border:1px solid var(--rule);border-radius:999px;padding:4px 12px 4px 9px;font-size:12.5px;color:var(--ink);z-index:3}
 @media (hover:hover){.play:hover{border-color:var(--ink)}}
 .play svg.i{width:14px;height:14px}
+.labs{position:absolute;left:0;right:0;top:calc(50% - var(--h0,100%) / 2);height:var(--h0,100%);pointer-events:none}    /* 지시선 좌표는 늘어나기 전 그림판 높이 기준 */
 .leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .leaders line{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200);transition:stroke-dashoffset .9s var(--ease)}
 .leaders circle{fill:var(--mark);opacity:0;transition:opacity .3s .5s}
@@ -9873,8 +9874,8 @@ function mount(f){
   if (init) init(st);
   if (lab.length) {
     const len = 400;
-    f.insertAdjacentHTML('beforeend', `<svg class="leaders" aria-hidden="true">${lab.map(l => `<line x1="${l.x}%" y1="${l.y}%" x2="${l.lx}%" y2="${l.ly}%" style="--len:${len}"/><circle cx="${l.x}%" cy="${l.y}%" r="3.5"/>`).join('')}</svg>` +
-      lab.map(l => `<span class="lab" style="left:${l.lx}%;top:${l.ly}%">${esc(l.t)}</span>`).join(''));
+    f.insertAdjacentHTML('beforeend', `<div class="labs"><svg class="leaders" aria-hidden="true">${lab.map(l => `<line x1="${l.x}%" y1="${l.y}%" x2="${l.lx}%" y2="${l.ly}%" style="--len:${len}"/><circle cx="${l.x}%" cy="${l.y}%" r="3.5"/>`).join('')}</svg>` +
+      lab.map(l => `<span class="lab" style="left:${l.lx}%;top:${l.ly}%">${esc(l.t)}</span>`).join('') + '</div>');
     f.querySelectorAll('.lab').forEach(e => { const h = e.offsetWidth / 2 + 4; e.style.left = `clamp(${h}px, ${e.style.left}, calc(100% - ${h}px))`; });    // 좁은 화면에서 꼬리표가 그림 밖으로 나가지 않게
   }
   if (cap) f.querySelector('.figcap').insertAdjacentHTML('beforeend', ` — ${esc(cap)}`);
@@ -9895,6 +9896,8 @@ function fitStage(st){    // 그림이 무대를 넘으면 통째로 줄여 잘�
     if (b.width && b.height) { L = Math.min(L, b.left); R = Math.max(R, b.right); }
   });
   if (L < s.left - 1 || R > s.right + 1) { const z = Math.min(1, Math.max(.75, room / (R - L))); kids.forEach(c => { c.style.zoom = z; }); }
+  const f = st.closest('.fig'), box = f.querySelector('.labs');
+  if (box) { f.style.alignSelf = 'start'; box.style.setProperty('--h0', f.offsetHeight + 'px'); f.style.alignSelf = ''; }
 }
 let fitW = 0, fitT;
 addEventListener('resize', () => {
