@@ -160,7 +160,7 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
 .more{border:1px solid var(--rule);border-radius:10px;margin:6px 0 4px}
 .more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:24px;padding:6px 10px;border-radius:10px;color:var(--ink);font-size:15px;font-weight:700;line-height:1.5}
 .more>summary::-webkit-details-marker{display:none}
-.more>summary:hover{background:var(--fig)}
+@media (hover:hover){.more>summary:hover{background:var(--fig)}}
 .more[open]>summary{border-radius:10px 10px 0 0}
 .more>summary .i{width:16px;height:16px;transition:rotate .2s var(--ease)}
 .more[open]>summary .i{rotate:90deg}
