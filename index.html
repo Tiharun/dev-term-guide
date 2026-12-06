@@ -52,11 +52,21 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .navlinks a:hover{border-color:var(--ink);color:var(--ink)}
 .navlinks a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 .navlinks svg.i{width:15px;height:15px}
+.pin-only{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;margin:-12px 0 16px;padding:4px 8px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--plate);color:var(--muted);font-size:13px;font-weight:700;text-align:left}    /* 필터 칩(S2 ③ 스위치 모양) */
+.pin-only svg.i{width:15px;height:15px}
+.pin-only::after{content:'';margin-left:auto;flex:none;width:28px;height:16px;border-radius:999px;
+  background:radial-gradient(circle,var(--plate) 5px,transparent 5.5px) 0 50%/16px 16px no-repeat var(--soft);transition:background-color .2s var(--ease),background-position .2s var(--ease)}
+.pin-only[aria-pressed=true]{color:var(--ink)}
+.pin-only[aria-pressed=true]::after{background-color:var(--ink);background-position:12px 50%}
+@media (hover:hover){.pin-only:hover{border-color:var(--ink);color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.pin-only::after{transition:none}}
 .cat{display:flex;align-items:baseline;gap:10px;padding:8px 8px;border-radius:7px;text-decoration:none;font-size:14.5px;
   border-bottom:1px dotted var(--rule)}
 .cat .no{width:22px;flex:none;color:var(--moss);font-weight:800;font-size:12.5px;font-variant-numeric:tabular-nums}
 .cat .cnt{margin-left:auto;font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
 .cat:hover{background:var(--fig)}
+.cat.zero,.cat.zero .no{color:var(--soft)}
 .cat[aria-current]{color:var(--mark-text);font-weight:800}
 .cat[aria-current] .no{color:var(--mark-text)}
 .subs{padding:4px 0 8px 40px}
@@ -103,7 +113,7 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
 .sec:focus-visible{outline-offset:-2px}
 .sec{text-decoration:none;font-size:14.5px;color:var(--muted);padding:9px 10px 10px;white-space:nowrap;flex:none;border-radius:9px 9px 0 0;
   border:1px solid transparent;border-bottom:0;display:flex;gap:7px;align-items:baseline}
-.sec small{font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.sec small{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sec:hover{color:var(--ink);background:var(--fig)}
 .sec[aria-current]{background:var(--plate);color:var(--ink);font-weight:800;border-color:var(--rule);
   box-shadow:inset 0 3px 0 var(--mark)}
@@ -198,7 +208,9 @@ a.tag:hover{background:var(--ink);color:#fff}
 .vol-row:hover{background:var(--plate)}
 .vol-row .no{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--moss);font-variant-numeric:tabular-nums}
 .vol-row .nm{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em}
-.vol-row .ct{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.vol-row .ct{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vol-row.zero .no,.vol-row.zero .nm{color:var(--muted)}
+.cat.zero .cnt,.sec.zero small,.vol-row.zero .ct{border:1px dashed var(--steel);border-radius:999px;padding:0 6px;color:var(--muted)}    /* 핀 0개 줄: 숫자에 "없음" 점선 */
 .vol-row .ds{grid-column:2/4;font-size:13.5px;color:var(--muted);line-height:1.5}
 .h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.015em;margin:44px 0 4px}
 .h2+p{color:var(--muted);font-size:14.5px}
@@ -207,6 +219,9 @@ a.tag:hover{background:var(--ink);color:#fff}
 .howto b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .empty{background:var(--plate);border:1px dashed var(--steel);border-radius:12px;padding:34px;text-align:center;color:var(--muted);margin-top:20px}
 .empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:20px;margin-bottom:6px}
+.empty-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 16px;margin-top:14px}
+.empty-acts button{min-height:32px;padding:4px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--plate);color:var(--muted);font-size:13px;font-weight:700}
+@media (hover:hover){.empty-acts button:hover{border-color:var(--ink);color:var(--ink)}}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);
   background:var(--ink);color:#fff;padding:10px 16px 10px 10px;border-radius:21px;font-size:14px;line-height:1.4;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1;animation:tst-in .25s var(--ease)}    /* 나타날 때만 떠오르고, 사라질 때는 투명도만(위치가 튀지 않게) */
