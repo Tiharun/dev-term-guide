@@ -1971,6 +1971,10 @@ h1.title{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);font-weight:7
 .film-bar{gap:5px;max-width:368px;margin:auto}
 .film-bar [data-jump]{border-radius:50%;width:34px;height:34px;flex:none}
 .film-bar input{flex:1;min-width:30px;width:100%;margin:0;height:34px;cursor:pointer;accent-color:var(--ch1)}
+@media (prefers-reduced-motion:no-preference){
+  .film button{transition:transform .16s var(--ease)}
+  .film button:active{transform:scale(.94);transition-duration:.1s}
+}
 @media (hover:hover){.film-bar [data-jump]:hover{background:var(--sky)}.film .mk-tkey:hover{border-color:var(--ch1)}}
 @media (max-width:420px){.fig[data-film] .stage{padding:12px 5px 4px}.film-step{font-size:13px;gap:6px;min-height:37px}.film .mk-tkey{padding:0 6px}.film-bar{gap:0}}
 </style>
@@ -11265,7 +11269,11 @@ const filmMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const ink='var(--ink)',mute='var(--muted)',edge='var(--rule)',paper='var(--plate)',bg='var(--fig)',blue='var(--ch1)',hot='var(--mark)',rust='var(--mark-text)',peach='var(--mark-bg)',green='var(--moss)',mint='var(--moss-bg)',sky='var(--sky)';
 const clamp=v=>Math.max(0,Math.min(1,v)), mix=(a,b,t)=>a+(b-a)*t;
 const prog=(t,start=0,end=1)=>start===end?+(t>=end):clamp((t-start)/(end-start));
-const ease=(t,start=0,end=1)=>{const u=prog(t,start,end);return u*u*(3-2*u)};
+const smooth=(t,start,end)=>{const u=prog(t,start,end);return u*u*(3-2*u)};
+const ease=(t,start=0,end=1)=>{
+  const u=prog(t,start,end);
+  return u<.5 ? 4*u*u*u : 1-4*(1-u)**3;
+};
 const many=(n,f)=>{let h='';for(let i=0;i<n;i++)h+=f(i);return h};
 const num=v=>Math.round(v*100)/100;
 const box=(x,y,w,h,fill=paper,stroke=edge,r=9,sw=1.5)=>`<rect x="${num(x)}" y="${num(y)}" width="${num(Math.max(0,w))}" height="${num(Math.max(0,h))}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
@@ -11323,8 +11331,9 @@ const ico=(name,x,y,size=28,c=ink)=>{
   if(!Object.hasOwn(symbols,name))throw Error('icon '+name);
   return `<g transform="translate(${num(x-size/2)} ${num(y-size/2)}) scale(${num(size/24)})">${path(symbols[name],c,1.9)}</g>`;
 };
+const stepDuration=1250, resultHold=700;
 const film = (en,cap,steps,draw,choices=[]) => {
-  const term=find(en), n=steps.length, duration=n*2250;
+  const term=find(en), n=steps.length, duration=n*stepDuration;
   const options=choices.length ? '<div class="mk-tkeys" role="group" aria-label="조건 바꾸기">'+choices.map((name,i)=>'<button class="mk-tkey" data-case="'+i+'" aria-pressed="'+(!i)+'">'+esc(name)+'</button>').join('')+'</div>' : '';
   const jump=(d,label)=>'<button data-jump="'+d+'" aria-label="'+label+'" title="'+label+'"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">'+grp(path('M-5 -5V5M5 -5L-2 0L5 5Z',ink,1.8),10,10,1,1,d>0?180:0)+'</svg></button>';
   const h='<div class="film"><div class="film-step"><b></b><span></span></div>'+options+
@@ -11333,7 +11342,7 @@ const film = (en,cap,steps,draw,choices=[]) => {
   D[term.v]={h,m:1,cap,draw,choices,init(st){
     const f=st.closest('.fig'),svg=st.querySelector('.film-art'),seek=st.querySelector('input'),keys=st.querySelectorAll('[data-case]');
     const no=st.querySelector('.film-step b'),label=st.querySelector('.film-step span');
-    let variant=0,pos=filmMotion.matches?1:0,ms=pos?duration:-300,frame=0,last=0,step=-1,prev='';
+    let variant=0,pos=filmMotion.matches?1:0,ms=pos*duration,frame=0,last=0,step=-1,prev='';
     function paint(t){
       pos=clamp(t);
       const next=Math.min(n-1,Math.floor(pos*n)), pct=Math.round(pos*100);
@@ -11349,12 +11358,12 @@ const film = (en,cap,steps,draw,choices=[]) => {
     function tick(now){
       frame=0;
       if(!f.isConnected||!f.classList.contains('run'))return;
-      if(!last)last=now;
-      if(now-last>=32){
-        ms+=Math.min(80,now-last);last=now;
-        if(ms>duration+1550)ms=-400;
-        if(pos!==clamp(ms/duration))paint(ms/duration);
+      if(last){
+        ms=(ms+Math.min(80,now-last))%(duration+resultHold);
+        const t=Math.min(1,ms/duration);
+        if(t!==pos)paint(t);
       }
+      last=now;
       frame=requestAnimationFrame(tick);
     }
     function sync(){
@@ -11756,11 +11765,12 @@ film('RACI Matrix','실행과 최종 책임, 자문과 통보를 구분해요',[
     grp(busy(116+96*d,120),0,0,ease(t,.56,.7));
 });
 film('WIP Limit','두 자리 중 한 건이 나가야 다음 일을 받을 수 있어요',['검토 자리가 두 개예요','새 작업은 자리가 날 때까지 기다려요','빈 자리가 있는지 확인해요'],(t,i)=>{
-  const a=ease(t,.03,.36),p=i?ease(t,.44,.88):0;
+  const a=ease(t,.03,.32),p=i?ease(t,.44,.88):0;
+  const blocked=i?0:ease(t,.36,.53)-ease(t,.53,.7);
   return txt(50,22,'대기')+txt(163,22,'검토 · 최대 2')+txt(272,22,'완료')+
     box(113,39,101,117,paper,blue)+box(125,49,77,44,bg,edge)+box(125,102,77,44,bg,edge)+
     task(163+109*p,71,'file',p>.7?green:blue)+task(163,124,'image')+
-    task(33+33*a+16*ease(p,.85,1),93-21*ease(p,.85,1),'code',p>.85?green:rust)+grp(ico(p>.85?'check':'pause',88,48,23,p>.85?green:rust),0,0,a)+
+    task(33+33*a+16*ease(p,.85,1)+17*blocked,93-21*ease(p,.85,1),'code',p>.85?green:rust)+grp(ico(p>.85?'check':'pause',0,0,23,p>.85?green:rust),88,48,a,1+.18*blocked)+
     grp(ico('plus',163,71,27,green),0,0,p)+txt(164,175,p>.8?'1자리 남음':'빈자리 없음',15,p>.8?green:rust);
 },['검토 중','한 건 완료']);
 for(const [i,en] of ['Lead Time','Cycle Time','Work Item Age'].entries()){
@@ -12019,7 +12029,7 @@ film('Accuracy','100통 중 스팸과 정상을 모두 합쳐 몇 통을 맞혔�
 for(const precision of [true,false]){
   film(precision?'Precision':'Recall',precision?'차단한 것 중 진짜 스팸의 비율이에요':'실제 스팸 중 찾아낸 비율이에요',
     precision?['차단함만 꺼내요','정상 메일을 구별해요','차단한 전체에서 스팸을 세요']:['실제 스팸 10통을 꺼내요','잡은 것과 놓친 것을 나눠요','전체 스팸 중 잡은 비율이에요'],(t,k)=>{
-      const sp=positives[k],den=precision?sp+mistakes[k]:10,bad=den-sp,p=ease(t,.11,.7);
+      const sp=positives[k],den=precision?sp+mistakes[k]:10,bad=den-sp,p=smooth(t,.02,.7);
       return txt(160,16,(precision?'차단한 메일 ':'실제 스팸 ')+den+'통')+grp(box(12,35,196,85,mint,green)+box(218,35,90,85,peach,rust),0,0,p)+
         many(den,i=>{
           const ok=i<sp,j=ok?i:i-sp,q=ease(p,(i%5)*.055,.75+(i%5)*.055);
@@ -13431,7 +13441,7 @@ scene('Materialized View','원본이 바뀐 뒤 다시 계산해야 저장한 �
  route(t,.63,.94,84,122,204,122,packet(green))+appear(b*(1-c),ico('pause',147,78,29,rust))+good(294,59,c)
 })
 scene('Generated Column','수량 칸을 고치면 소계는 정해 둔 식으로 따라 바뀌어요.','한 권에 500원|수량을 2권에서 3권으로|소계가 1,500원으로',t=>{
- const a=ease(t,.3,.6),b=ease(t,.62,.93)
+ const a=ease(t,.12,.6),b=ease(t,.62,.93)
  return label(52,24,'단가')+label(151,24,'수량')+label(260,24,'소계')+at(52,57,tile('500원',80))+
  txt(104,57,'×',20)+at(151,57,tile(a>.55?'3권':'2권',61,peach,rust))+txt(200,57,'=',21)+at(260,57,tile(b>.75?'1,500원':'1,000원',95,mint,green))+
  many(3,i=>{const x=42+46*i,p=i===2?a:1
@@ -13502,11 +13512,11 @@ scene('Base Backup','파일 사본을 출발점으로 삼아 이후 변경도 �
  label(81,158,'추가 기록')+arrow(127,159,185,159,green)+move(a,207,159,275,107,item('plus',rust))+good(295,47,a)
 })
 scene('Incremental Backup','바뀐 조각만 따로 두고 복원할 때 원본과 합쳐요.','월요일 전체 보관|화요일에 2번만 변경|두 백업에서 조합',t=>{
- const a=ease(t,.24,.56)
+ const a=ease(t,.18,.51)
  return label(59,26,'월요일 전체')+label(161,26,'화요일 변경')+label(264,26,'복원 결과')+
  many(3,i=>{const y=63+44*i,p=ease(t,.59+i*.07,.83+i*.07),newer=i===1
  return at(59,y,tile(['A','B','C'][i],57))+slot(261,y,64,32)+
- (newer?appear(ease(a,.28,.5),move(a,59,y,161,y,tile('B2',62,peach,rust))):trackLine(94,y,228,y))+
+ (newer?appear(1-a,arrow(92,y,92+32*ease(t,.03,.22),y,rust))+appear(ease(t,.21,.36),move(a,121,y,161,y,tile('B2',62,peach,rust))):trackLine(94,y,228,y))+
  appear(ease(p,.2,.5),move(p,newer?161:59,y,261,y,tile(['A','B2','C'][i],59,newer?peach:sky,newer?rust:blue)))})
 })
 scene('WAL Archiving','중간 파일 하나가 빠지면 뒤 기록이 있어도 막혀요.','변경 기록 순서대로 보관|2번 누락|1번까지만 재적용',t=>{
@@ -13890,7 +13900,7 @@ scene('Sidecar Container','보조 앱이 문서를 고쳐도 웹 앱은 계속 �
  ico('folder',158,123,60,blue)+label(160,162,'공유 폴더')+
  at(159,121,tile(a>.8?'2판':'1판',47,a>.8?mint:paper,a>.8?green:blue))+
  arrow(91,80,127,108,blue)+arrow(189,107,222,80,green)+
- route(t,.33,.61,85,81,139,104,sheet(2,green))+transfer(t,.66,.92,187,114,221,81,'file',green)+
+ transfer(t,.02,.3,187,114,221,81,'file',green)+route(t,.33,.61,85,81,139,104,sheet(2,green))+transfer(t,.66,.92,187,114,221,81,'file',green)+
  at(252,118,tile(b>.73?'2판':'1판',58,b>.73?mint:paper,b>.73?green:blue))
 })
 const heartbeat=(x,y,p,c)=>path('M'+x+' '+y+'h12l5 '+(-7*p)+'l7 '+(17*p)+'l8 '+(-31*p)+'l7 '+(21*p)+'h16',c,2.5)
@@ -14320,11 +14330,11 @@ scene('Docker Volume','앱을 교체해도 같은 볼륨에 저장한 사진은 
  good(301,20,d)
 })
 scene('Bind Mount','빈 폴더를 연결하면 이미지에 있던 설정 파일이 가려져요.','이미지의 설정 파일|컴퓨터의 빈 폴더 연결|연결한 폴더가 대신 보임',t=>{
- const a=ease(t,.25,.7),b=ease(t,.69,.95)
+ const a=ease(t,.12,.67),b=ease(t,.65,.91)
  const folder=box(-47,-35,94,70,bg,blue)+ico('folder',0,-12,32,blue)+label(0,18,'비어 있음')
  return label(67,24,'내 컴퓨터')+label(242,24,'컨테이너')+
  box(174,39,133,138,paper,green)+label(240,60,'/conf')+appear(1-ease(a,.46,.7),ico('file',242,109,33,green)+label(242,141,'app.ini'))+
- at(65,109,folder)+arrow(119,110,169,110,blue)+appear(ease(a,.27,.5),move(a,65,109,241,117,folder))+
+ at(65,109,folder)+arrow(119,110,169,110,blue)+route(t,.02,.27,119,110,165,110,dot(0,0,4,blue))+appear(ease(a,.27,.5),move(a,65,109,241,117,folder))+
  appear(b,ico('link',150,83,24,blue))
 })
 scene('Port Publishing','브라우저의 8080번이 컨테이너의 3000번으로 이어져요.','브라우저에서 8080 접속|호스트가 3000으로 전달|앱의 응답이 돌아옴',t=>{
@@ -14402,7 +14412,7 @@ scene('Pilot Light','예비 DB가 준비돼도 앱을 켜야 주문을 받을 �
  good(238,92,c)
 })
 scene('Warm Standby','이미 켜 둔 한 대가 먼저 받고 나머지 다섯 대가 합류해요.','서버 한 대로 대기|운영 지역 중단|예비 서버를 여섯 대로 확장',t=>{
- const a=ease(t,.29,.42),b=ease(t,.43,.61),scale=i=>i===0?1:ease(t,.52+i*.055,.64+i*.055),n=1+[1,2,3,4,5].filter(i=>scale(i)>.9).length
+ const a=ease(t,.13,.42),b=ease(t,.43,.61),scale=i=>i===0?1:ease(t,.52+i*.055,.64+i*.055),n=1+[1,2,3,4,5].filter(i=>scale(i)>.9).length
  return box(12,14,296,62,paper,a>.6?rust:blue)+label(65,45,'운영 지역')+
  many(6,i=>at(118+i*31,44+a*6,ico('server',0,0,27,blue),1-a*.8))+bad(193,43,a)+
  box(12,103,296,76,paper,green)+label(62,127,'예비 지역')+txt(62,154,n+'대',17,green)+
@@ -14533,7 +14543,7 @@ film('Audio Fade','양 끝의 진폭을 서서히 바꾸면 소리가 부드럽�
     playline(x,55,164)+dot(x,111-vol(t)*43,4,rust,paper,1);
 });
 film('Audio Ducking','대사가 나오는 동안만 배경 음악을 낮춰요',['음악만 재생','말이 시작되면 음악 축소','대사 끝에서 음악 복원'],t=>{
-  const p=.08+.85*t,k=a=>fade(a,.29,.38,.62,.74),x=83+211*p;
+  const p=.08+.85*t,k=a=>smooth(a,.29,.38)*(1-smooth(a,.62,.74)),x=83+211*p;
   const voice=a=>a>.315&&a<.625?tone(a,16)*(.67+.29*tone(a,8)):0;
   const music=a=>tone(a,10)*(1-.78*k(a));
   return box(10,10,300,171)+txt(46,46,'대사')+txt(46,121,'음악')+box(149,21,66,129,peach,'none',4)+
@@ -14562,7 +14572,7 @@ film('LUFS','최고점이 같아도 전체 음량은 다를 수 있어요',['두
   })+line(23,94,295,94,edge,1);
 });
 film('Audio Compressor','기준을 넘은 부분만 덜 커지도록 눌러요',['작은 말과 큰 웃음','기준 위를 2대 1로 압축','작은 소리는 그대로'],t=>{
-  const k=ease(t,.27,.76),v=[21,25,43,90,103,82,29,21,36,70,96,61,32];
+  const k=ease(t,.11,.76),v=[21,25,43,90,103,82,29,21,36,70,96,61,32];
   return box(12,11,296,170)+txt(57,32,'음성')+txt(115,32,'웃음',15,rust)+txt(235,32,'기준 초과분',14,mute)+
     many(v.length,i=>{const h=v[i],a=mix(h,h-max(0,h-43)*.5,k),cx=27+i*20.7;
       return box(cx,154-h,13,h,bg,edge,2,1)+box(cx,154-a,13,a,h>43?blue:green,'none',2)+(h>60?grp(arrow(cx+6,154-h-3,cx+6,154-a-3,rust,1.6),0,0,ease(k,.25,.6)):'')})+
@@ -15347,7 +15357,7 @@ film('Foreground Service','다른 앱을 열어도 음악과 알림의 재생 �
   return handset(12,9,145)+
     grp(txt(85,43,'내 음악')+musicIcon(83,89,1.7)+handle(32,134,106,p),0,0,1-ease(k,0,.45))+
     grp(grp(txt(85,43,'사진첩'),0,0,1-ease(q,.1,.4))+thumb(22,65,126,86,0),0,0,ease(k,.52,1))+
-    crop(20,29,128,106,grp(box(1,1,126,75,ink,ink,8)+ico('pause',23,25,22,paper)+txt(77,25,'재생 중',14,paper)+
+    crop(20,29,128,106,grp(box(1,1,126,75,ink,ink,8)+ico('pause',23,25,22,paper)+grp(txt(77,25,'재생 중',14,paper),0,0,ease(q,.74,.92))+
       handle(18,54,91,p),0,-78*(1-q),q))+
     ico('sound',231,47,36,green)+soundRipple(250,47,t,1)+
     txt(236,90,'음악 서비스')+plot(178,123,117,19,x=>tone(x,4,-2*t)*(.45+.5*abs(sin(9*x))),blue)+
@@ -16360,7 +16370,7 @@ film('Pixel Difference Tolerance','달라진 픽셀 세 개를 허용치와 비�
 {
 const pointer=(x,y,p=0)=>dot(x,y,15*p,'none',hot,2)+grp(ico('cursor',0,0,23,ink),x+7,y+8,1,1-.16*p);
 const mark=(x,y,k)=>box(x-10,y-10,20,20,k?sky:paper,k?blue:mute,4,2)+(k===1?ico('check',x,y,19,blue):k?line(x-5,y,x+5,y,blue,3):'');
-const on=(u,a,b)=>ease(u,a,b)-ease(u,b,b+.1);
+const on=(u,a,b)=>ease(u,a,b)-smooth(u,b,b+.1);
 film('Combobox','후보를 살펴보는 동안에는 입력값이 그대로예요',['역 이름의 첫 글자 입력','방향키로 후보 이동','Enter로 역 선택'],t=>{
  const a=ease(t,.05,.29)-ease(t,.71,.94),v=ease(t,.33,.62),y=88+34*v;
  return txt(33,20,'역 이름',15,ink,700,'start')+box(31,35,175,32,paper,blue)+(t>.1?txt(52,51,t>.72?'서울역':'서',16,ink,700,'start'):line(50,41,50,61,blue))+grp(ico('down',0,0,18),184,51,1,1,180*a)+box(32,72,172,68*a,paper,edge,6)+grp(box(35,y-14,166,29,sky,blue,6)+txt(96,88,'서빙고역')+txt(89,122,'서울역'),0,0,ease(a,.55,1))+tag(259,101,75,t<.33?'입력':t<.67?'방향키':'Enter',peach,hot,rust,31+5*on(t,.65,.73))+arrow(256,134,256,134+29*v,blue);
@@ -16500,7 +16510,7 @@ film('align-content','각 줄 속의 정렬은 그대로 두고 줄 묶음을 �
  return box(21,16,278,160)+many(2,j=>many(3,i=>tag(75+85*i,44+b+j*(104-67*a),72,3*j+i+1,j?mint:sky,j?green:blue)))+line(160,64+b,160,130+b-67*a,rust,2,'4 4')+many(2,i=>line(150,63+b+i*(67-67*a),170,63+b+i*(67-67*a),rust,2));
 },['위로 모으기','가운데 모으기']);
 film('CSS order','화면에서는 순서를 바꿔도 원본 순서는 남아 있어요',['원본 순서와 같은 배치','셋째 항목을 앞으로','원본과 화면 순서 대조'],t=>{
- const a=ease(t,.31,.77),x=[81+79*a,160+79*a,239-158*a],y=115+43*Math.min(1,3.1*Math.sin(a*Math.PI));
+ const a=ease(t,.1,.78),x=[81+79*a,160+79*a,239-158*a],y=115+43*Math.min(1,3.1*Math.sin(a*Math.PI));
  return txt(160,18,'원본 순서')+many(3,i=>{const u=81+i*79;
  return dot(u,46,15,paper,mute)+txt(u,46,i+1)+line(u,63,x[i],(i===2?y:115)-17,i===2?rust:mute,1.5,'4 4')})+many(3,i=>tag(x[i],i===2?y:115,62,i+1,i===2?peach:sky,i===2?hot:blue))+grp(txt(160,163,'화면 순서'),0,0,1-Math.min(1,6*Math.sin(a*Math.PI)));
 });
@@ -16513,7 +16523,7 @@ film('Implicit Grid','처음 정한 두 칸이 다 차면 새 행이 생겨요',
  return box(25,19,191,73+76*a,paper,edge)+many(2,i=>tag(76+i*89,56,80,i+1,sky,blue,ink,58))+grp(box(36,94,80,24+35*b,peach,hot)+txt(76,106+17*b,'3'),0,0,ease(a,.42,.87))+line(226,95,226,119+35*b,rust)+line(220,95,232,95,rust)+line(220,119+35*b,232,119+35*b,rust)+txt(268,107+17*b,'자동 행',14,rust)+ico('plus',268,55,30,blue)+pointer(279-9*a,22+35*a,on(t,.05,.2));
 });
 film('CSS Logical Properties','읽는 방향을 바꾸면 시작 여백도 반대쪽으로 옮겨요',['왼쪽에서 읽는 문장','읽는 방향 전환','오른쪽 시작 여백 확보'],t=>{
- const a=ease(t,.3,.73),x=54+212*a;
+ const a=ease(t,.11,.76),x=54+212*a;
  return box(28,63,264,72,paper,edge)+arrow(37+246*a,34,283-246*a,34,blue,3)+box(30,65,46*(1-a),68,peach,'none',4)+box(290-46*a,65,46*a,68,peach,'none',4)+many(3,i=>line(90-45*a,80+18*i,267-45*a,80+18*i,mute,6))+arrow(x,156,x,134,rust)+txt(x,171,'시작',15,rust);
 });
 film('writing-mode','글자를 눕히지 않고 다음 줄이 놓이는 방향을 바꿔요',['가로 두 줄','세로로 읽도록 바꾸기','다음 줄은 왼쪽에 배치'],t=>{
@@ -16526,8 +16536,9 @@ film('min-content / max-content','가장 긴 단어와 전체 문장이 각각 �
  return txt(160,22,a<.04?'max-content':a>.98?'min-content':'너비 줄이는 중')+box(160-w/2,52,w,wrap?86:46,paper,blue)+txt(wrap?160:126,75,'Rainbow',18)+txt(wrap?160:202,wrap?111:75,'Bridge',18)+line(160-w/2,157,160+w/2,157,rust)+many(2,i=>line(160+(i-.5)*w,149,160+(i-.5)*w,165,rust));
 });
 film('Containing Block','기준이 카드로 바뀌면 카드가 움직일 때 배지도 따라가요',['화면을 기준으로 한 배지','기준이 되는 상자 확인','카드 이동 후 위치 비교'],(t,k)=>{
- const a=k?0:ease(t,.19,.55),b=ease(t,.62,.92),x=38+104*b,u=mix(275,x+99,a),v=39+49*a;
- return box(19,13,282,166,paper,k||a<.5?blue:edge,8,2)+box(x,64,121,97,bg,a>.5?blue:edge,7,2)+ico('image',x+59,112,42,mute)+txt(90,35,a>.5?'카드 기준':'화면 기준')+line(u,v,u+22,v,rust,1.8)+line(u,v,u,v-23,rust,1.8)+dot(u,v,14,peach,hot)+txt(u,v,'3',15,rust);
+ const a=k?0:ease(t,.07,.43),b=ease(t,.46,.86),x=38+104*b,u=mix(275,x+99,a),v=39+49*a;
+ const pulse=on(t,.02,.29);
+ return box(19,13,282,166,paper,k||a<.5?blue:edge,8,2)+box(x,64,121,97,bg,a>.5?blue:edge,7,2)+ico('image',x+59,112,42,mute)+txt(90,35,a>.5?'카드 기준':'화면 기준')+line(u,v,u+22,v,rust,1.8)+line(u,v,u,v-23,rust,1.8)+dot(u,v,14+4*pulse,peach,hot)+txt(u,v,'3',15,rust);
 },['카드 기준 지정','화면 기준 유지']);
 film('Event Capturing','바깥쪽에서 등록한 캡처 리스너가 먼저 실행돼요',['문서에서 이벤트 관찰','패널의 캡처 리스너 실행','누른 버튼에 도착'],t=>{
  const a=ease(t,.08,.38),b=ease(t,.42,.84),x=57+51*a+53*b,y=35+41*a+48*b;
@@ -16564,7 +16575,12 @@ film('beforeinput','붙여넣기는 편집을 알리는 이벤트 뒤에 반영�
 });
 film('FormData','이름이 없는 입력칸은 폼에서 값을 모을 때 빠져요',['제목과 사진 입력','이름과 값을 수집','전송할 항목 확인'],(t,k)=>{
  const a=ease(t,.17,.52),b=ease(t,.52,.89);
- return box(15,15,127,163)+txt(77,37,'입력 폼')+box(28,63,101,32)+txt(79,79,'봄날')+ico('image',79,137,38)+box(178,15,127,163,bg,blue)+txt(241,37,'FormData')+(!k?grp(tag(79+162*a,79,110,'title   봄날',sky,blue),0,0,ease(a,.46,.89)):grp(txt(241,79,'제목 누락',15,rust),0,0,ease(t,.55,.77)))+grp(box(24+162*b,119,110,36,mint,green)+txt(60+162*b,137,'file')+ico('image',102+162*b,137,25,green),0,0,ease(b,.44,.86));
+ const focus=on(t,.02,.23);
+ return box(15,15,127,163)+txt(77,37,'입력 폼')+box(28,63,101,32)+txt(79,79,'봄날')+
+ (focus?line(79-43*focus,95,79+43*focus,95,k?rust:blue,3):'')+ico('image',79,137,38)+
+ box(178,15,127,163,bg,blue)+txt(241,37,'FormData')+
+ (!k?grp(tag(79+162*a,79,110,'title   봄날',sky,blue),0,0,ease(a,.46,.89)):grp(txt(241,79,'제목 누락',15,rust),0,0,ease(t,.23,.48)))+
+ grp(box(24+162*b,119,110,36,mint,green)+txt(60+162*b,137,'file')+ico('image',102+162*b,137,25,green),0,0,ease(b,.44,.86));
 },['둘 다 name 지정','제목 name 생략']);
 const windowFrame=(x,y,w,h)=>box(x,y,w,h,paper,mute,7)+line(x,y+20,x+w,y+20,edge)+many(3,i=>dot(x+10+i*9,y+10,2.2,i?edge:blue));
 const stars=(x,y)=>box(x-43,y-15,86,30,peach,hot,6)+many(3,i=>ico('star',x-24+i*24,y,20,rust));
@@ -16587,7 +16603,7 @@ film('HTML Template','보관한 구조는 남겨 두고 복사본만 문서에 �
  return box(10,50,121,87,bg,mute)+txt(71,30,'template')+windowFrame(163,18,145,156)+txt(235,55,'알림')+row(71,94,0,0)+row(71+164*a,94-5*a,0,a)+row(71+164*b,94+44*b,1,b);
 });
 film('HTML Slot','이름이 같은 내용만 해당 자리에 들어가요',['카드 안에 두 자리','제목으로 쓸 내용 확인','본문과 기본 문구 확인'],(t,k)=>{
- const a=k?0:ease(t,.08,.49),b=ease(t,.45,.9);
+ const a=k?0:ease(t,.04,.46),b=ease(t,k ? .09 : .44,k ? .67 : .88);
  return box(151,16,153,162)+txt(170,36,'제목',14,mute,700,'start')+grp(tag(228,67,124,'제목 없음',bg,edge,mute),0,0,1-ease(a,.24,.39))+txt(170,104,'본문',14,mute,700,'start')+box(166,120,124,36,bg,edge,5)+(!k?tag(76+152*a,67,124,'산책 공지',sky,blue):'')+tag(76+152*b,138,124,'주말에 만나요',mint,green,green);
 },['두 자리 모두','제목 비우기']);
 film('HTML Dialog','창이 떠 있을 때 뒤쪽 버튼도 누를 수 있는지 비교해요',['대화 상자 열기','바깥 버튼 누르기','바깥의 반응 확인'],(t,k)=>{
@@ -17513,7 +17529,7 @@ for(const padding of [true,false]){
       return grp(token(0,0,'가나다라마'[i],off&&a>.5?3:1),52+54*i+(off?0:(k?-54:54)*b),94-(off?54*a:0),off?1-b:1);
     })+grp(ico('trash',160,156,28,rust),0,0,b);
     return many(3,i=>many(4,j=>{
-      const pad=j>=4-i,p=ease(t,.06+i*.1+j*.04,.62+i*.1+j*.04);
+      const pad=j>=4-i,p=ease(t,.02+i*.045+j*.025,.62+i*.1+j*.04);
       return grp(token(0,0,pad?'PAD':String.fromCharCode(65+i*4+j),pad?0:1,50),63+64*j,38+i*55+(pad?27*(1-p):0),pad?p:1);
     }))+grp(line(290,15,290,173,green,3),0,0,b);
   },padding?[]:['앞부분 유지','뒷부분 유지']);
